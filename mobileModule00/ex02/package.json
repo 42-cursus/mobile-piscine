@@ -2,6 +2,7 @@
   "name": "ex02",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "main": "expo-router/entry",
   "scripts": {
     "start": "expo start",
@@ -10,8 +11,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "expo lint",
-    "fmt": "oxfmt",
-    "fmt:check": "oxfmt --check"
+    "fmt": "vp fmt",
+    "fmt:check": "vp fmt --check"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.3",
@@ -43,9 +44,13 @@
   },
   "devDependencies": {
     "@types/react": "~19.1.0",
-    "eslint": "^9.25.0",
     "eslint-config-expo": "~10.0.0",
-    "oxfmt": "^0.38.0",
-    "typescript": "~5.9.2"
-  }
+    "typescript": "~5.9.2",
+    "vite-plus": "latest"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@latest",
+    "vitest": "npm:@voidzero-dev/vite-plus-test@latest"
+  },
+  "packageManager": "npm@11.12.1"
 }
