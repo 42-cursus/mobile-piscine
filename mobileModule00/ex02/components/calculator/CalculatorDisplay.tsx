@@ -7,10 +7,7 @@ export type CalculatorDisplayProps = {
   size?: "large" | "small";
 };
 
-export default function CalculatorDisplay({
-  expression = "",
-  result,
-}: CalculatorDisplayProps) {
+export default function CalculatorDisplay({ expression = "", result }: CalculatorDisplayProps) {
   return (
     <View style={styles.container}>
       {expression && <Text style={styles.expression}>{expression}</Text>}

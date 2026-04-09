@@ -1,12 +1,12 @@
 import { CalculatorButtonLayoutProps } from "@/components/calculator/CalculatorButton";
 import {
-    Children,
-    cloneElement,
-    isValidElement,
-    ReactElement,
-    ReactNode,
-    useMemo,
-    useState,
+  Children,
+  cloneElement,
+  isValidElement,
+  ReactElement,
+  ReactNode,
+  useMemo,
+  useState,
 } from "react";
 import { LayoutChangeEvent, StyleSheet, View } from "react-native";
 
