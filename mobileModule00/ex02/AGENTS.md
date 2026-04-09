@@ -1,3 +1,7 @@
+# Agent Notes
+
+Core workspace behavior is defined in [.github/copilot-instructions.md](.github/copilot-instructions.md).
+
 <!--VITE PLUS START-->
 
 # Using Vite+, the Unified Toolchain for the Web
@@ -75,8 +79,8 @@ For GitHub Actions, consider using [`voidzero-dev/setup-vp`](https://github.com/
 
 ```yaml
 - uses: voidzero-dev/setup-vp@v1
-  with:
-    cache: true
+	with:
+		cache: true
 - run: vp check
 - run: vp test
 ```
