@@ -40,3 +40,4 @@ yarn-error.*
 
 # Example apps
 app-example
+.dex/
