@@ -117,7 +117,9 @@ function useCalculator() {
         let lastToken = getLastToken(current);
         if (isOperator(lastToken)) {
           const tokens = current.trim().split(/\s+/);
-          tokens.pop();
+          while (tokens.length > 0 && isOperator(tokens[tokens.length - 1])) {
+            tokens.pop();
+          }
           current = tokens.join(" ");
         }
         const newResult = evaluateExpression(current);
@@ -135,7 +137,10 @@ function useCalculator() {
             current = current + " " + label;
           } else {
             const tokens = current.trim().split(/\s+/);
-            tokens[tokens.length - 1] = label;
+            while (tokens.length > 0 && isOperator(tokens[tokens.length - 1])) {
+              tokens.pop();
+            }
+            tokens.push(label);
             current = tokens.join(" ");
           }
         } else {
@@ -170,7 +175,11 @@ function useCalculator() {
       } else {
         if (current === "0" && lastToken === "0") {
           current = label;
-        } else if (lastToken === "0" && !isOperator(lastToken) && !hasDecimal(lastToken)) {
+        } else if (
+          lastToken === "0" &&
+          !isOperator(lastToken) &&
+          !hasDecimal(lastToken)
+        ) {
           const tokens = current.trim().split(/\s+/);
           tokens[tokens.length - 1] = label;
           current = tokens.join(" ");
