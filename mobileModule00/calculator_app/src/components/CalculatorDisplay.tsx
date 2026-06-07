@@ -22,26 +22,38 @@ export default function CalculatorDisplay({
   return (
     <View style={styles.container}>
       {expression && expression !== "0" && (
-        <ScrollView 
+        <ScrollView
           ref={expressionRef}
-          horizontal 
-          showsHorizontalScrollIndicator={false} 
+          horizontal
+          showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.scrollContent}
-          onContentSizeChange={() => expressionRef.current?.scrollToEnd({ animated: false })}
+          onContentSizeChange={() =>
+            expressionRef.current?.scrollToEnd({ animated: false })
+          }
         >
-          <Text numberOfLines={1} style={[styles.expression, { fontSize: expressionSize }]}>
+          <Text
+            numberOfLines={1}
+            style={[styles.expression, { fontSize: expressionSize }]}
+          >
             {expression}
           </Text>
         </ScrollView>
       )}
-      <ScrollView 
+      <ScrollView
         ref={resultRef}
-        horizontal 
-        showsHorizontalScrollIndicator={false} 
+        horizontal
+        showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
-        onContentSizeChange={() => resultRef.current?.scrollToEnd({ animated: false })}
+        onContentSizeChange={() =>
+          resultRef.current?.scrollToEnd({ animated: false })
+        }
       >
-        <Text numberOfLines={1} style={[styles.result, { fontSize: resultSize }]}>{result}</Text>
+        <Text
+          numberOfLines={1}
+          style={[styles.result, { fontSize: resultSize }]}
+        >
+          {result}
+        </Text>
       </ScrollView>
     </View>
   );

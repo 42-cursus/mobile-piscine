@@ -57,7 +57,9 @@ export default function CalculatorButton({
         pressed && styles.pressed,
       ]}
     >
-      <Text style={[styles.text, { color: text, fontSize: layout.font }]}>{label}</Text>
+      <Text style={[styles.text, { color: text, fontSize: layout.font }]}>
+        {label}
+      </Text>
     </Pressable>
   );
 }

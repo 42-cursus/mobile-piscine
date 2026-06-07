@@ -10,8 +10,7 @@ type GridCellProps = {
 export default function GridCell({ span = 1, children }: GridCellProps) {
   const { cellWidth, gap } = useContext(GridContext);
 
-  const width =
-    cellWidth > 0 ? cellWidth * span + gap * (span - 1) : undefined;
+  const width = cellWidth > 0 ? cellWidth * span + gap * (span - 1) : undefined;
 
   return (
     <View style={width !== undefined ? { width } : styles.flexCell}>
