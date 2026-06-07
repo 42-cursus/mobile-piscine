@@ -1,6 +1,7 @@
 import * as Haptics from "expo-haptics";
-import { Pressable, StyleSheet, Text, useWindowDimensions } from "react-native";
+import { Pressable, StyleSheet, Text } from "react-native";
 import { CalculatorDefaults, Colors, FontSizes } from "@/constants/theme";
+import useOrientation from "@/hooks/useOrientation";
 
 export type CalculatorButtonType = "number" | "operator" | "equal" | "function";
 
@@ -22,8 +23,7 @@ export default function CalculatorButton({
   type,
   onPress,
 }: CalculatorButtonProps) {
-  const { width, height } = useWindowDimensions();
-  const isLandscape = width > height;
+  const isLandscape = useOrientation();
 
   const layout = isLandscape
     ? {

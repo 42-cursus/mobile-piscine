@@ -1,5 +1,6 @@
-import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { Colors, FontSizes, Spacing } from "@/constants/theme";
+import useOrientation from "@/hooks/useOrientation";
 
 export type CalculatorDisplayProps = {
   expression?: string;
@@ -10,8 +11,7 @@ export default function CalculatorDisplay({
   expression = "0",
   result = "0",
 }: CalculatorDisplayProps) {
-  const { width, height } = useWindowDimensions();
-  const isLandscape = width > height;
+  const isLandscape = useOrientation();
 
   const expressionSize = isLandscape ? FontSizes.medium : FontSizes.large;
   const resultSize = isLandscape ? FontSizes.xlarge : FontSizes.xxlarge;

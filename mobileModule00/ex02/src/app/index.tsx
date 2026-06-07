@@ -1,5 +1,5 @@
 import { useState, useCallback, useMemo } from "react";
-import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import CalculatorButton, {
   CalculatorButtonType,
@@ -7,6 +7,7 @@ import CalculatorButton, {
 import CalculatorDisplay from "@/components/CalculatorDisplay";
 import CalculatorGrid from "@/components/CalculatorGrid";
 import GridCell from "@/components/GridCell";
+import useOrientation from "@/hooks/useOrientation";
 import { Colors, FontSizes, Spacing } from "@/constants/theme";
 
 type ButtonItem = {
@@ -63,8 +64,7 @@ function useCalculator() {
 
 export default function CalculatorScreen() {
   const { expression, result, handleInput } = useCalculator();
-  const { width, height } = useWindowDimensions();
-  const isLandscape = width > height;
+  const isLandscape = useOrientation();
 
   const buttons = useMemo(
     () =>
