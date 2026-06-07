@@ -45,5 +45,6 @@
     "oxfmt": "^0.38.0",
     "typescript": "~5.9.2"
   },
-  "private": true
+  "private": true,
+  "packageManager": "npm@11.16.0"
 }
