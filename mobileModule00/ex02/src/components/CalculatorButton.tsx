@@ -1,3 +1,4 @@
+import * as Haptics from "expo-haptics";
 import { Pressable, StyleSheet, Text } from "react-native";
 import { Colors, FontSizes } from "@/constants/theme";
 
@@ -13,6 +14,13 @@ export type CalculatorButtonProps = {
   onPress: () => void;
 };
 
+const HAPTIC_MAP: Record<CalculatorButtonType, Haptics.ImpactFeedbackStyle> = {
+  number: Haptics.ImpactFeedbackStyle.Light,
+  operator: Haptics.ImpactFeedbackStyle.Medium,
+  equal: Haptics.ImpactFeedbackStyle.Heavy,
+  function: Haptics.ImpactFeedbackStyle.Light,
+};
+
 export default function CalculatorButton({
   label,
   type,
@@ -20,9 +28,14 @@ export default function CalculatorButton({
 }: CalculatorButtonProps) {
   const { background, text } = BUTTON_TYPE_CONFIG[type];
 
+  const handlePress = () => {
+    Haptics.impactAsync(HAPTIC_MAP[type]);
+    onPress();
+  };
+
   return (
     <Pressable
-      onPress={onPress}
+      onPress={handlePress}
       style={({ pressed }) => [
         styles.button,
         { backgroundColor: background },
