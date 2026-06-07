@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from "react-native";
+import { useRef } from "react";
+import { StyleSheet, Text, View, ScrollView } from "react-native";
 import { Colors, FontSizes, Spacing } from "@/constants/theme";
 import useOrientation from "@/hooks/useOrientation";
 
@@ -12,6 +13,8 @@ export default function CalculatorDisplay({
   result = "0",
 }: CalculatorDisplayProps) {
   const isLandscape = useOrientation();
+  const expressionRef = useRef<ScrollView>(null);
+  const resultRef = useRef<ScrollView>(null);
 
   const expressionSize = isLandscape ? FontSizes.medium : FontSizes.large;
   const resultSize = isLandscape ? FontSizes.xlarge : FontSizes.xxlarge;
@@ -19,11 +22,27 @@ export default function CalculatorDisplay({
   return (
     <View style={styles.container}>
       {expression && expression !== "0" && (
-        <Text style={[styles.expression, { fontSize: expressionSize }]}>
-          {expression}
-        </Text>
+        <ScrollView 
+          ref={expressionRef}
+          horizontal 
+          showsHorizontalScrollIndicator={false} 
+          contentContainerStyle={styles.scrollContent}
+          onContentSizeChange={() => expressionRef.current?.scrollToEnd({ animated: false })}
+        >
+          <Text numberOfLines={1} style={[styles.expression, { fontSize: expressionSize }]}>
+            {expression}
+          </Text>
+        </ScrollView>
       )}
-      <Text style={[styles.result, { fontSize: resultSize }]}>{result}</Text>
+      <ScrollView 
+        ref={resultRef}
+        horizontal 
+        showsHorizontalScrollIndicator={false} 
+        contentContainerStyle={styles.scrollContent}
+        onContentSizeChange={() => resultRef.current?.scrollToEnd({ animated: false })}
+      >
+        <Text numberOfLines={1} style={[styles.result, { fontSize: resultSize }]}>{result}</Text>
+      </ScrollView>
     </View>
   );
 }
@@ -33,14 +52,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.small,
     width: "100%",
   },
+  scrollContent: {
+    flexGrow: 1,
+  },
   expression: {
     color: Colors.textMuted,
     textAlign: "right",
-    width: "100%",
+    minWidth: "100%",
   },
   result: {
     color: Colors.text,
     textAlign: "right",
-    width: "100%",
+    minWidth: "100%",
   },
 });
