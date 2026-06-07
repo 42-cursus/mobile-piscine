@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "55-00",
-    "slug": "55-00",
+    "name": "ex00",
+    "slug": "ex00",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "5500",
+    "scheme": "ex00",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"
