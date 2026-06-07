@@ -9,7 +9,7 @@ import CalculatorGrid from "@/components/CalculatorGrid";
 import GridCell from "@/components/GridCell";
 import useOrientation from "@/hooks/useOrientation";
 import { Colors, FontSizes, Spacing } from "@/constants/theme";
-import { MathExpression } from "math-expressions";
+import { evaluate } from "mathjs";
 
 type ButtonItem = {
   label: string;
@@ -54,7 +54,7 @@ function formatResult(value: number): string {
 function evaluateExpression(expr: string): string {
   try {
     const mathExpr = toMathExpression(expr);
-    const result = MathExpression.evaluate(mathExpr);
+    const result = evaluate(mathExpr);
     if (typeof result === "number") {
       return formatResult(result);
     }
