@@ -7,7 +7,7 @@ export function toMathExpression(expr: string): string {
 
 export function formatResult(value: number): string {
   if (!isFinite(value)) return "Error";
-  if (Math.abs(value) > 1e15) return value.toExponential(10);
+  if (Math.abs(value) > 1e15) return value.toExponential(5);
   const str = parseFloat(value.toFixed(10)).toString();
   return str;
 }
