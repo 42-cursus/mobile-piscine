@@ -1,4 +1,4 @@
-import { GridDefaults } from "@/constants/theme";
+import { CalculatorDefaults } from "@/constants/theme";
 import { createContext, useMemo, useState } from "react";
 import { LayoutChangeEvent, StyleSheet, View } from "react-native";
 
@@ -9,7 +9,7 @@ export type GridContextValue = {
 
 export const GridContext = createContext<GridContextValue>({
   cellWidth: 0,
-  gap: GridDefaults.gap,
+  gap: CalculatorDefaults.gap,
 });
 
 export type CalculatorGridProps = {
@@ -20,8 +20,8 @@ export type CalculatorGridProps = {
 
 export default function CalculatorGrid({
   children,
-  columns = GridDefaults.columns,
-  gap = GridDefaults.gap,
+  columns = CalculatorDefaults.columns,
+  gap = CalculatorDefaults.gap,
 }: CalculatorGridProps) {
   const [containerWidth, setContainerWidth] = useState(0);
 

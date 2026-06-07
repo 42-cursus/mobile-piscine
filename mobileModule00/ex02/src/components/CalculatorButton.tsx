@@ -1,10 +1,6 @@
 import * as Haptics from "expo-haptics";
-import { Pressable, StyleSheet, Text } from "react-native";
-import { Colors, FontSizes } from "@/constants/theme";
-
-const BUTTON_HEIGHT = 80;
-const BUTTON_RADIUS = BUTTON_HEIGHT / 2;
-const BUTTON_FONT_SIZE = FontSizes.large;
+import { Pressable, StyleSheet, Text, useWindowDimensions } from "react-native";
+import { CalculatorDefaults, Colors, FontSizes } from "@/constants/theme";
 
 export type CalculatorButtonType = "number" | "operator" | "equal" | "function";
 
@@ -26,6 +22,21 @@ export default function CalculatorButton({
   type,
   onPress,
 }: CalculatorButtonProps) {
+  const { width, height } = useWindowDimensions();
+  const isLandscape = width > height;
+
+  const layout = isLandscape
+    ? {
+        height: CalculatorDefaults.buttonHeightLandscape,
+        radius: CalculatorDefaults.borderRadiusLandscape,
+        font: FontSizes.medium,
+      }
+    : {
+        height: CalculatorDefaults.buttonHeightPortrait,
+        radius: CalculatorDefaults.borderRadiusPortrait,
+        font: FontSizes.large,
+      };
+
   const { background, text } = BUTTON_TYPE_CONFIG[type];
 
   const handlePress = () => {
@@ -38,11 +49,15 @@ export default function CalculatorButton({
       onPress={handlePress}
       style={({ pressed }) => [
         styles.button,
-        { backgroundColor: background },
+        {
+          backgroundColor: background,
+          borderRadius: layout.radius,
+          height: layout.height,
+        },
         pressed && styles.pressed,
       ]}
     >
-      <Text style={[styles.text, { color: text }]}>{label}</Text>
+      <Text style={[styles.text, { color: text, fontSize: layout.font }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -51,11 +66,8 @@ const styles = StyleSheet.create({
   button: {
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: BUTTON_RADIUS,
-    height: BUTTON_HEIGHT,
   },
   text: {
-    fontSize: BUTTON_FONT_SIZE,
     fontWeight: "500",
   },
   pressed: {

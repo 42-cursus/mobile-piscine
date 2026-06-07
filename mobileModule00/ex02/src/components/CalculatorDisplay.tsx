@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { Colors, FontSizes, Spacing } from "@/constants/theme";
 
 export type CalculatorDisplayProps = {
@@ -10,10 +10,18 @@ export default function CalculatorDisplay({
   expression = "0",
   result = "0",
 }: CalculatorDisplayProps) {
+  const { width, height } = useWindowDimensions();
+  const isLandscape = width > height;
+
+  const expressionSize = isLandscape ? FontSizes.medium : FontSizes.large;
+  const resultSize = isLandscape ? FontSizes.xlarge : FontSizes.xxlarge;
+
   return (
     <View style={styles.container}>
-      <Text style={styles.expression}>{expression}</Text>
-      <Text style={styles.result}>{result}</Text>
+      <Text style={[styles.expression, { fontSize: expressionSize }]}>
+        {expression}
+      </Text>
+      <Text style={[styles.result, { fontSize: resultSize }]}>{result}</Text>
     </View>
   );
 }
@@ -25,13 +33,11 @@ const styles = StyleSheet.create({
   },
   expression: {
     color: Colors.textMuted,
-    fontSize: FontSizes.large,
     textAlign: "right",
     width: "100%",
   },
   result: {
     color: Colors.text,
-    fontSize: FontSizes.xxlarge,
     textAlign: "right",
     width: "100%",
   },

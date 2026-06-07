@@ -1,5 +1,5 @@
 import { useState, useCallback, useMemo } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import CalculatorButton, {
   CalculatorButtonType,
@@ -63,6 +63,8 @@ function useCalculator() {
 
 export default function CalculatorScreen() {
   const { expression, result, handleInput } = useCalculator();
+  const { width, height } = useWindowDimensions();
+  const isLandscape = width > height;
 
   const buttons = useMemo(
     () =>
@@ -79,7 +81,9 @@ export default function CalculatorScreen() {
   );
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView
+      style={[styles.container, isLandscape && styles.containerLandscape]}
+    >
       <View style={styles.header}>
         <Text style={styles.title}>Calculator</Text>
       </View>
@@ -96,6 +100,9 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.medium,
     paddingHorizontal: Spacing.small,
     gap: Spacing.medium,
+  },
+  containerLandscape: {
+    paddingVertical: 0,
   },
   header: {
     alignItems: "center",

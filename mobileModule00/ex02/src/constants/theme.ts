@@ -28,9 +28,13 @@ export const FontSizes = {
   xxlarge: 64,
 } as const;
 
-export const GridDefaults = {
-  gap: Spacing.small,
+export const CalculatorDefaults = {
   columns: 4,
+  gap: Spacing.small,
+  buttonHeightPortrait: 80,
+  buttonHeightLandscape: 46,
+  borderRadiusPortrait: 40,
+  borderRadiusLandscape: 8,
 } as const;
 
 export type ColorKey = keyof typeof Colors;
