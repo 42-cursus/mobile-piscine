@@ -18,9 +18,11 @@ export default function CalculatorDisplay({
 
   return (
     <View style={styles.container}>
-      <Text style={[styles.expression, { fontSize: expressionSize }]}>
-        {expression}
-      </Text>
+      {expression && expression !== "0" && (
+        <Text style={[styles.expression, { fontSize: expressionSize }]}>
+          {expression}
+        </Text>
+      )}
       <Text style={[styles.result, { fontSize: resultSize }]}>{result}</Text>
     </View>
   );

@@ -78,109 +78,117 @@ function hasDecimal(token: string): boolean {
 }
 
 type CalculatorState = {
-  expression: string;
-  result: string;
+  current: string;
+  history: string;
   evaluated: boolean;
 };
 
 function useCalculator() {
   const [state, setState] = useState<CalculatorState>({
-    expression: "0",
-    result: "0",
+    current: "0",
+    history: "",
     evaluated: false,
   });
 
   const handleInput = useCallback((label: string) => {
     setState((prev) => {
-      let { expression, result, evaluated } = prev;
+      let { current, history, evaluated } = prev;
 
       if (label === "AC") {
-        return { expression: "0", result: "0", evaluated: false };
+        return { current: "0", history: "", evaluated: false };
       }
 
       if (label === "C") {
-        if (expression === "0" || expression.length === 1) {
-          return { expression: "0", result: "0", evaluated: false };
+        if (evaluated) {
+          return { current: "0", history, evaluated: false };
         }
-        expression = expression.slice(0, -1).trim();
-        if (expression === "" || expression === "0") {
-          return { expression: "0", result: "0", evaluated: false };
+        if (current === "0" || current.length === 1) {
+          return { current: "0", history, evaluated: false };
         }
-        return { expression, result: "0", evaluated: false };
+        current = current.slice(0, -1).trim();
+        if (current === "" || current === "0") {
+          return { current: "0", history, evaluated: false };
+        }
+        return { current, history, evaluated: false };
       }
 
       if (label === "=") {
         if (evaluated) return prev;
-        const lastToken = getLastToken(expression);
-        if (isOperator(lastToken)) return prev;
-        const newResult = evaluateExpression(expression);
-        return { expression, result: newResult, evaluated: true };
+        let lastToken = getLastToken(current);
+        if (isOperator(lastToken)) {
+          const tokens = current.trim().split(/\s+/);
+          tokens.pop();
+          current = tokens.join(" ");
+        }
+        const newResult = evaluateExpression(current);
+        return { current: newResult, history: current, evaluated: true };
       }
 
       if (isOperator(label)) {
         if (evaluated) {
-          expression = result;
+          history = "";
           evaluated = false;
         }
-        const lastToken = getLastToken(expression);
+        const lastToken = getLastToken(current);
         if (isOperator(lastToken)) {
           if (label === "-" && lastToken !== "-") {
-            expression = expression + " " + label;
+            current = current + " " + label;
           } else {
-            const tokens = expression.trim().split(/\s+/);
+            const tokens = current.trim().split(/\s+/);
             tokens[tokens.length - 1] = label;
-            expression = tokens.join(" ");
+            current = tokens.join(" ");
           }
         } else {
-          if (expression === "0" && label !== "-") {
-            expression = "0" + " " + label;
+          if (current === "0" && label !== "-") {
+            current = "0" + " " + label;
           } else {
-            expression = expression + " " + label;
+            current = current + " " + label;
           }
         }
-        return { expression, result: "0", evaluated: false };
+        return { current, history, evaluated: false };
       }
 
       if (evaluated) {
         if (label === ".") {
-          expression = "0.";
+          current = "0.";
         } else {
-          expression = label;
+          current = label;
         }
         evaluated = false;
-        return { expression, result: "0", evaluated };
+        return { current, history, evaluated };
       }
 
-      const lastToken = getLastToken(expression);
+      const lastToken = getLastToken(current);
       if (label === ".") {
         if (isOperator(lastToken)) {
-          expression = expression + " " + "0.";
+          current = current + " " + "0.";
         } else if (hasDecimal(lastToken)) {
           return prev;
         } else {
-          expression = expression + ".";
+          current = current + ".";
         }
       } else {
-        if (expression === "0" && lastToken === "0") {
-          expression = label;
+        if (current === "0" && lastToken === "0") {
+          current = label;
         } else if (lastToken === "0" && !isOperator(lastToken) && !hasDecimal(lastToken)) {
-          const tokens = expression.trim().split(/\s+/);
+          const tokens = current.trim().split(/\s+/);
           tokens[tokens.length - 1] = label;
-          expression = tokens.join(" ");
+          current = tokens.join(" ");
         } else if (isOperator(lastToken)) {
-          expression = expression + " " + label;
+          current = current + " " + label;
         } else {
-          expression = expression + label;
+          current = current + label;
         }
       }
 
-      return { expression, result: "0", evaluated: false };
+      return { current, history, evaluated: false };
     });
   }, []);
 
   return useMemo(
     () => ({
-      ...state,
+      expression: state.history,
+      result: state.current,
       handleInput,
     }),
     [state, handleInput],
