@@ -21,7 +21,7 @@ export default function CalculatorDisplay({
 
   return (
     <View style={styles.container}>
-      {expression && expression !== "0" && (
+      {!!expression && expression !== "0" && (
         <ScrollView
           ref={expressionRef}
           horizontal
