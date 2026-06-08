@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 1: Context — Provide &amp; Consume</title>
+  <style>
+    :root { --bg: #fafafa; --fg: #1a1a2e; --muted: #6b7280; --accent: #6366f1; --accent-bg: #eef2ff; --code-bg: #1e293b; --code-fg: #e2e8f0; --border: #e5e7eb; --radius: 8px; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0f172a; --fg: #e2e8f0; --muted: #94a3b8; --accent: #818cf8; --accent-bg: #1e1b4b; --code-bg: #1e293b; --code-fg: #e2e8f0; --border: #334155; }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.7; max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
+    .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 2rem; }
+    h2 { font-size: 1.2rem; margin: 2rem 0 0.75rem; }
+    h3 { font-size: 1rem; margin: 1.5rem 0 0.5rem; }
+    p, li { margin-bottom: 0.75rem; }
+    ul, ol { padding-left: 1.25rem; margin-bottom: 1rem; }
+    .callout { background: var(--accent-bg); border-left: 4px solid var(--accent); padding: 0.75rem 1rem; border-radius: 0 var(--radius) var(--radius) 0; margin: 1.25rem 0; }
+    .callout strong { color: var(--accent); }
+    code { background: var(--code-bg); color: var(--code-fg); padding: 0.15em 0.4em; border-radius: 4px; font-size: 0.87em; }
+    pre { background: var(--code-bg); color: var(--code-fg); padding: 1rem; border-radius: var(--radius); overflow-x: auto; font-size: 0.85rem; line-height: 1.5; margin: 0.75rem 0 1.25rem; }
+    hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .checklist { list-style: none; padding: 0; }
+    .checklist li::before { content: "\2610 "; }
+  </style>
+</head>
+<body>
+
+<h1>Context: Provide &amp; Consume</h1>
+<p class="meta">Lesson 1 &middot; React Context &middot; ~10 minutes</p>
+
+<p>
+  You have a <code>query</code> string in <code>_layout.tsx</code> that you want
+  every tab screen to read. Passing it as a prop isn't possible because
+  <code>NativeTabs</code> controls how the screens are rendered. This is exactly
+  what React Context is for.
+</p>
+
+<div class="callout">
+  <strong>Before you start</strong> &mdash; open these in your browser:
+  <br>
+  <a href="https://react.dev/learn/passing-data-deeply-with-context" target="_blank">Passing Data Deeply with Context (guide)</a>
+  <br>
+  <a href="https://react.dev/reference/react/useContext" target="_blank">useContext API reference</a>
+</div>
+
+<h2>The Problem</h2>
+
+<p>Look at your current component tree:</p>
+
+<pre>
+_layout.tsx
+  &lfloor;&dash; SearchLocationInput  &larr; gets <b>query</b> as a prop &check;
+  &lfloor;&dash; NativeTabs
+       &olive;-- index.tsx        &larr; needs <b>query</b> &cross;
+       &olive;-- today.tsx        &larr; needs <b>query</b> &cross;
+       &olive;-- weekly.tsx       &larr; needs <b>query</b> &cross;
+</pre>
+
+<p>
+  You <em>could</em> drill <code>query</code> through <code>NativeTabs</code>
+  as a prop &mdash; but that API is owned by the router library and doesn't accept
+  arbitrary data. Even if it did, passing data through an intermediate component
+  that doesn't use it is <strong>prop drilling</strong>, and it gets brittle
+  as your tree grows.
+</p>
+
+<p>
+  Context solves this: the <em>layout</em> makes <code>query</code> available
+  to <em>any</em> component in its subtree, skipping the intermediate layer entirely.
+</p>
+
+<h2>The Pattern</h2>
+
+<p>React Context has exactly three moving parts:</p>
+
+<ol>
+  <li>
+    <strong><code>createContext</code></strong> &mdash; creates a context object.
+    You call it once, typically in a dedicated file, and export it.
+  </li>
+  <li>
+    <strong><code>&lt;SomeContext.Provider&gt;</code></strong> &mdash; wraps a portion
+    of the tree and supplies the <code>value</code>. Any component inside it can
+    read that value.
+  </li>
+  <li>
+    <strong><code>useContext(SomeContext)</code></strong> &mdash; called inside a child
+    component to read the nearest provider's value.
+  </li>
+</ol>
+
+<div class="callout">
+  <strong>Key insight</strong> &mdash; when the <code>value</code> on the Provider
+  changes (because state updated), <em>every</em> component calling
+  <code>useContext</code> re-renders automatically. You don't need to wire up
+  subscriptions manually.
+</div>
+
+<h2>Applied to Your Weather App</h2>
+
+<p>Here's what the three parts look like for your specific case:</p>
+
+<h3>1. Create the context</h3>
+
+<p>
+  Make a new file <code>src/contexts/WeatherContext.tsx</code>.
+  Call <code>createContext</code> with a default value that matches your shape &mdash;
+  in your case, an object containing both <code>query</code> and <code>setQuery</code>.
+</p>
+
+<div class="callout">
+  <strong>Why the setter too?</strong> &mdash; Right now <code>SearchLocationInput</code>
+  receives <code>onChangeText</code> as a prop. Once you move to context,
+  the input component can call <code>useContext</code> to get <code>setQuery</code>
+  directly, removing the need to pass anything through props.
+</div>
+
+<h3>2. Provide the value</h3>
+
+<p>
+  In <code>_layout.tsx</code>, import your context and wrap the content (including
+  <code>NativeTabs</code>) with <code>&lt;WeatherContext.Provider&gt;</code>.
+  Pass an object containing <code>query</code> and <code>setQuery</code> as the
+  <code>value</code>.
+</p>
+
+<h3>3. Consume in each tab</h3>
+
+<p>
+  In <code>index.tsx</code>, <code>today.tsx</code>, and <code>weekly.tsx</code>,
+  call <code>useContext(WeatherContext)</code> to grab <code>query</code>, then
+  display <code>&quot;{tabName}: {query}&quot;</code>.
+</p>
+
+<hr>
+
+<h2>Your Task</h2>
+
+<p>Apply this to your codebase. Here's the concrete checklist:</p>
+
+<ul class="checklist">
+  <li>Create <code>src/contexts/WeatherContext.tsx</code> with <code>createContext</code></li>
+  <li>Export a type for the context value so you get type safety</li>
+  <li>In <code>_layout.tsx</code>, wrap the content with <code>WeatherContext.Provider</code></li>
+  <li>In each tab screen, use <code>useContext(WeatherContext)</code> and display the result</li>
+  <li>Run the app and verify that typing in the search bar updates all three tabs</li>
+</ul>
+
+<p>
+  The tab name for each screen is: <strong>&quot;Currently&quot;</strong> (index.tsx),
+  <strong>&quot;Today&quot;</strong> (today.tsx), <strong>&quot;Weekly&quot;</strong> (weekly.tsx).
+  When <code>query</code> is empty, you can either show just the tab name or
+  show nothing &mdash; up to you.
+</p>
+
+<h2>When You're Done</h2>
+
+<p>Tell me:</p>
+
+<ol>
+  <li>Did it work? If not, what error or unexpected behaviour did you see?</li>
+  <li>What <code>createContext</code> default value did you choose and why?</li>
+  <li>Did you also refactor <code>SearchLocationInput</code> to read <code>setQuery</code> from context, or did you keep passing it as a prop? (Both are valid &mdash; trade-offs welcome)</li>
+</ol>
+
+<p>
+  Once you report back, I'll write a learning record and we can move to
+  Lesson 2 or answer any follow-up questions you have.
+</p>
+
+<p>Open this lesson later with:</p>
+<pre>open lessons/0001-context-provide-and-consume.html</pre>
+
+</body>
+</html>
