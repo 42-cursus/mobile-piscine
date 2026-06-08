@@ -43,7 +43,7 @@ export default function useCalculator() {
 
       if (label === "=") {
         if (evaluated) return prev;
-        let lastToken = getLastToken(current);
+        const lastToken = getLastToken(current);
         if (isOperator(lastToken)) {
           const tokens = current.trim().split(/\s+/);
           while (tokens.length > 0 && isOperator(tokens[tokens.length - 1])) {
