@@ -1,6 +1,6 @@
-import { StyleSheet, View, Text } from "react-native";
+import { View, Text } from "react-native";
 
-export default function GlassContainerDemo() {
+export default function CurrentlyScreen() {
   return (
     <View
       style={{
