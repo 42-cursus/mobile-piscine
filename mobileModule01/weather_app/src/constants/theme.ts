@@ -1,9 +1,13 @@
 export const colors = {
   background: "#141414",
+  backgroundLight: "#333333",
+  backgroundDark: "#070707",
+
+  primary: "#ff8c61",
+
   display: "#141414",
   number: "#333333",
   function: "#a5a5a5",
-  operator: "#ff8c61",
   text: "#ffffff",
   textDark: "#000000",
   textMuted: "#888888",
