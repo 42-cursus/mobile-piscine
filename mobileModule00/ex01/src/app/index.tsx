@@ -3,7 +3,7 @@ import { Text, View, StyleSheet, TouchableOpacity } from "react-native";
 
 export default function Index() {
   const [isHelloWorld, setIsHelloWorld] = useState(false);
-  let buttonText = isHelloWorld ? "Hello World!" : "Goodbye World!";
+  const buttonText = isHelloWorld ? "Hello World!" : "Goodbye World!";
 
   return (
     <View style={styles.container}>
