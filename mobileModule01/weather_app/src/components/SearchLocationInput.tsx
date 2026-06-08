@@ -1,13 +1,4 @@
-import { useState } from "react";
-import {
-  View,
-  TextInput,
-  Pressable,
-  StyleSheet,
-  ActivityIndicator,
-  Alert,
-} from "react-native";
-import * as Location from "expo-location";
+import { View, TextInput, Pressable, StyleSheet } from "react-native";
 import { SymbolView } from "expo-symbols";
 import {
   BorderRadius,
@@ -28,51 +19,6 @@ export default function SearchLocationInput({
   onChangeText,
   placeholder = "Search for a city",
 }: Props) {
-  const [isLocating, setIsLocating] = useState(false);
-
-  const handleLocateMe = async () => {
-    setIsLocating(true);
-    try {
-      const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== "granted") {
-        Alert.alert(
-          "Permission Denied",
-          "Location permission is needed to detect your current city.",
-        );
-        return;
-      }
-
-      // Fast fallback: try last known position first, then fresh GPS fix
-      let loc = await Location.getLastKnownPositionAsync({
-        maxAge: 60_000, // 1 minute cache
-      });
-      if (!loc) {
-        loc = await Location.getCurrentPositionAsync({
-          accuracy: Location.Accuracy.Balanced,
-        });
-      }
-
-      const [address] = await Location.reverseGeocodeAsync({
-        latitude: loc.coords.latitude,
-        longitude: loc.coords.longitude,
-      });
-
-      if (address) {
-        const parts = [address.city, address.region, address.country].filter(
-          Boolean,
-        );
-        onChangeText(parts.join(", "));
-      }
-    } catch {
-      Alert.alert(
-        "Error",
-        "Could not determine your location. Please try again.",
-      );
-    } finally {
-      setIsLocating(false);
-    }
-  };
-
   return (
     <View style={styles.container}>
       <TextInput
@@ -83,20 +29,16 @@ export default function SearchLocationInput({
         placeholderTextColor={colors.textMuted}
         returnKeyType="search"
       />
-      <Pressable onPress={handleLocateMe} disabled={isLocating} hitSlop={8}>
-        {isLocating ? (
-          <ActivityIndicator size="small" color={colors.primary} />
-        ) : (
-          <SymbolView
-            name={{
-              ios: "location.fill",
-              android: "my_location",
-              web: "my_location",
-            }}
-            tintColor={colors.textMuted}
-            size={20}
-          />
-        )}
+      <Pressable onPress={() => onChangeText("Geolocation")} hitSlop={8}>
+        <SymbolView
+          name={{
+            ios: "location.fill",
+            android: "my_location",
+            web: "my_location",
+          }}
+          tintColor={colors.textMuted}
+          size={20}
+        />
       </Pressable>
     </View>
   );
