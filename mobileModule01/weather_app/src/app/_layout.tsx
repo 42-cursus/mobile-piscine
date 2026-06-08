@@ -7,6 +7,7 @@ import {
   useSafeAreaInsets,
 } from "react-native-safe-area-context";
 import SearchLocationInput from "@/components/SearchLocationInput";
+import { WeatherContext } from "@/contexts/WeatherContext";
 
 export default function Layout() {
   const insets = useSafeAreaInsets();
@@ -14,41 +15,43 @@ export default function Layout() {
 
   return (
     <SafeAreaProvider>
-      <View
-        style={[
-          styles.safeArea,
-          {
-            paddingTop: Math.max(insets.top, Spacing.three),
-            paddingHorizontal: Math.max(insets.left, Spacing.three),
-          },
-        ]}
-      >
-        <SearchLocationInput query={query} onChangeText={setQuery} />
-      </View>
-      <NativeTabs
-        backgroundColor={colors.background}
-        indicatorColor={colors.backgroundLight}
-        iconColor={{ selected: colors.primary }}
-      >
-        <NativeTabs.Trigger name="index">
-          <NativeTabs.Trigger.Label>Currently</NativeTabs.Trigger.Label>
-          <NativeTabs.Trigger.Icon sf="target" md="target" />
-        </NativeTabs.Trigger>
-        <NativeTabs.Trigger name="today">
-          <NativeTabs.Trigger.Label>Today</NativeTabs.Trigger.Label>
-          <NativeTabs.Trigger.Icon
-            sf={{ default: "clock", selected: "clock.fill" }}
-            md="today"
-          />
-        </NativeTabs.Trigger>
-        <NativeTabs.Trigger name="weekly">
-          <NativeTabs.Trigger.Label>Weekly</NativeTabs.Trigger.Label>
-          <NativeTabs.Trigger.Icon
-            sf={{ default: "calendar", selected: "calendar" }}
-            md="calendar_view_week"
-          />
-        </NativeTabs.Trigger>
-      </NativeTabs>
+      <WeatherContext value={query}>
+        <View
+          style={[
+            styles.safeArea,
+            {
+              paddingTop: Math.max(insets.top, Spacing.three),
+              paddingHorizontal: Math.max(insets.left, Spacing.three),
+            },
+          ]}
+        >
+          <SearchLocationInput query={query} onChangeText={setQuery} />
+        </View>
+        <NativeTabs
+          backgroundColor={colors.background}
+          indicatorColor={colors.backgroundLight}
+          iconColor={{ selected: colors.primary }}
+        >
+          <NativeTabs.Trigger name="index">
+            <NativeTabs.Trigger.Label>Currently</NativeTabs.Trigger.Label>
+            <NativeTabs.Trigger.Icon sf="target" md="target" />
+          </NativeTabs.Trigger>
+          <NativeTabs.Trigger name="today">
+            <NativeTabs.Trigger.Label>Today</NativeTabs.Trigger.Label>
+            <NativeTabs.Trigger.Icon
+              sf={{ default: "clock", selected: "clock.fill" }}
+              md="today"
+            />
+          </NativeTabs.Trigger>
+          <NativeTabs.Trigger name="weekly">
+            <NativeTabs.Trigger.Label>Weekly</NativeTabs.Trigger.Label>
+            <NativeTabs.Trigger.Icon
+              sf={{ default: "calendar", selected: "calendar" }}
+              md="calendar_view_week"
+            />
+          </NativeTabs.Trigger>
+        </NativeTabs>
+      </WeatherContext>
     </SafeAreaProvider>
   );
 }

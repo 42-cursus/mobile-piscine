@@ -1,9 +1,14 @@
+import { WeatherContext } from "@/contexts/WeatherContext";
+import { useContext } from "react";
 import { Text, View, StyleSheet } from "react-native";
 
 export default function TodayScreen() {
+  const location = useContext(WeatherContext);
+
   return (
     <View style={styles.container}>
-      <Text>Edit src/app/index.tsx to edit this screen.</Text>
+      <Text>Today</Text>
+      {location && <Text>{location}</Text>}
     </View>
   );
 }

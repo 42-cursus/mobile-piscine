@@ -1,16 +1,22 @@
-import { View, Text } from "react-native";
+import { WeatherContext } from "@/contexts/WeatherContext";
+import { useContext } from "react";
+import { View, Text, StyleSheet } from "react-native";
 
 export default function CurrentlyScreen() {
+  const location = useContext(WeatherContext);
+
   return (
-    <View
-      style={{
-        backgroundColor: "pink",
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
-      <Text>Hello guys</Text>
+    <View style={styles.container}>
+      <Text>Currently</Text>
+      {location && <Text>{location}</Text>}
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+});
