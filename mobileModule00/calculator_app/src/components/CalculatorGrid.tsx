@@ -1,4 +1,4 @@
-import { CalculatorDefaults } from "@/constants/theme";
+import { CalculatorDefaults, Spacing } from "@/constants/theme";
 import { createContext, useMemo, useState } from "react";
 import { LayoutChangeEvent, StyleSheet, View } from "react-native";
 
@@ -48,5 +48,6 @@ const styles = StyleSheet.create({
   grid: {
     flexDirection: "row",
     flexWrap: "wrap",
+    paddingBottom: Spacing.small,
   },
 });
