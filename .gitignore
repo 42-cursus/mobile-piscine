@@ -1,6 +1,10 @@
 # Dependencies
 node_modules/
 
+# Sub projects
+**/.gitignore
+**/.vscode
+
 # Expo
 .expo/
 dist/
