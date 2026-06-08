@@ -4,11 +4,11 @@
  */
 
 export const Colors = {
-  background: "#000000",
-  display: "#000000",
+  background: "#141414",
+  display: "#141414",
   number: "#333333",
   function: "#a5a5a5",
-  operator: "#ff9f0a",
+  operator: "#ff8c61",
   text: "#ffffff",
   textDark: "#000000",
   textMuted: "#888888",
