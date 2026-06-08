@@ -32,16 +32,11 @@ EXPORT_DIR="${TMP_DIR}/${TURNIN}"
 echo "Exporting ${MODULE_DIR} → ${EXPORT_DIR} ..."
 
 # Copy module folder
-cp -r "$MODULE_DIR" "$EXPORT_DIR"
+rsync -r "$MODULE_DIR/" "$EXPORT_DIR" --exclude=".git" --exclude="nodes_modules" --exclude=".idea" --exclude=".vscode" --exclude-from=".gitignore" --exclude="en.subject*.pdf" --exclude="requirements.md"
 
 # Remove non-turn-in artifacts
-find "$EXPORT_DIR" -type d -name node_modules -exec rm -rf {} + 2>/dev/null || true
-find "$EXPORT_DIR" -type d -name .git -exec rm -rf {} + 2>/dev/null || true
-find "$EXPORT_DIR" -type d -name .github -exec rm -rf {} + 2>/dev/null || true
-find "$EXPORT_DIR" -type d -name .vscode -exec rm -rf {} + 2>/dev/null || true
-find "$EXPORT_DIR" -type d -name .idea -exec rm -rf {} + 2>/dev/null || true
+echo "  - AGENTS.md"
 find "$EXPORT_DIR" -type f -name AGENTS.md -delete 2>/dev/null || true
-find "$EXPORT_DIR" -type d -name scripts -exec rm -rf {} + 2>/dev/null || true
 
 # Remove any broken symlinks
 find "$EXPORT_DIR" -xtype l -delete 2>/dev/null || true
