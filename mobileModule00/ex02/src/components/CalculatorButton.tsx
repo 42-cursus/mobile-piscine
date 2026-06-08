@@ -40,7 +40,7 @@ export default function CalculatorButton({
   const { background, text } = BUTTON_TYPE_CONFIG[type];
 
   const handlePress = () => {
-    Haptics.impactAsync(HAPTIC_MAP[type]);
+    Haptics.impactAsync(HAPTIC_MAP[type]).catch(() => {});
     onPress();
   };
 
