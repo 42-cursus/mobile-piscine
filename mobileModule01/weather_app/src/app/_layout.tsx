@@ -1,27 +1,34 @@
 import { NativeTabs } from "expo-router/unstable-native-tabs";
-import { colors } from "@/constants/theme";
-import { TextInput, StyleSheet, View } from "react-native";
+import { colors, Spacing } from "@/constants/theme";
+import { StyleSheet, View } from "react-native";
 import { useState } from "react";
-import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import {
+  SafeAreaProvider,
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
+import SearchLocationInput from "@/components/SearchLocationInput";
 
 export default function Layout() {
-  const [text, onChangeText] = useState("");
+  const insets = useSafeAreaInsets();
+  const [query, setQuery] = useState("");
 
   return (
     <SafeAreaProvider>
-      <SafeAreaView style={styles.safeArea}>
-        <TextInput
-          style={styles.input}
-          onChangeText={onChangeText}
-          value={text}
-          placeholder="Search for a city"
-          placeholderTextColor="#888"
-        />
-      </SafeAreaView>
+      <View
+        style={[
+          styles.safeArea,
+          {
+            paddingTop: Math.max(insets.top, Spacing.three),
+            paddingHorizontal: Math.max(insets.left, Spacing.three),
+          },
+        ]}
+      >
+        <SearchLocationInput query={query} onChangeText={setQuery} />
+      </View>
       <NativeTabs
         backgroundColor={colors.background}
-        indicatorColor={colors.backgroundElement}
-        labelStyle={{ selected: { color: colors.text } }}
+        indicatorColor={colors.backgroundLight}
+        iconColor={{ selected: colors.primary }}
       >
         <NativeTabs.Trigger name="index">
           <NativeTabs.Trigger.Label>Currently</NativeTabs.Trigger.Label>
@@ -47,16 +54,8 @@ export default function Layout() {
 }
 
 const styles = StyleSheet.create({
-  input: {
-    // height: 40,
-    // margin: 12,
-    // borderWidth: 1,
-    // borderColor: "#555",
-    // borderRadius: 8,
-    // padding: 10,
-    // color: "#fff",
-  },
-  tabContainer: {
-    flex: 1,
+  safeArea: {
+    backgroundColor: colors.background,
+    paddingVertical: Spacing.two,
   },
 });
