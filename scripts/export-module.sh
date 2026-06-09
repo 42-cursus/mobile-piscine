@@ -32,11 +32,10 @@ EXPORT_DIR="${TMP_DIR}/${TURNIN}"
 echo "Exporting ${MODULE_DIR} → ${EXPORT_DIR} ..."
 
 # Copy module folder
-rsync -r "$MODULE_DIR/" "$EXPORT_DIR" --exclude=".git" --exclude="nodes_modules" --exclude=".idea" --exclude=".vscode" --exclude-from=".gitignore" --exclude="en.subject*.pdf" --exclude="requirements.md"
+rsync -r "$MODULE_DIR/" "$EXPORT_DIR" --exclude=".git" --exclude=".idea" --exclude-from=".gitignore" --exclude="en.subject*.pdf" --exclude="*.md"
 
-# Remove non-turn-in artifacts
-echo "  - AGENTS.md"
-find "$EXPORT_DIR" -type f -name AGENTS.md -delete 2>/dev/null || true
+# Copy root .gitignore into export so the fresh git repo has ignore rules
+rsync ".gitignore" "$EXPORT_DIR/"
 
 # Remove any broken symlinks
 find "$EXPORT_DIR" -xtype l -delete 2>/dev/null || true
@@ -45,7 +44,7 @@ find "$EXPORT_DIR" -xtype l -delete 2>/dev/null || true
 cd "$EXPORT_DIR"
 git init
 git add -A
-git commit -m "turn-in: ${TURNIN}"
+git commit -m "init: turn-in ${TURNIN}"
 
 echo ""
 echo "✅ Export ready at: ${EXPORT_DIR}"
