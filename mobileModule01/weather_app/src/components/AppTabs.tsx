@@ -8,6 +8,7 @@ export default function AppTabs() {
       indicatorColor={colors.backgroundLight}
       iconColor={{ selected: colors.primary }}
       labelStyle={{ selected: { color: colors.primary } }}
+      rippleColor={colors.backgroundLight}
     >
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>Currently</NativeTabs.Trigger.Label>
