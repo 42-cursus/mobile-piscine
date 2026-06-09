@@ -2,7 +2,7 @@
 node_modules/
 
 # Sub projects
-**/.gitignore
+*/**/.gitignore
 **/.vscode
 
 # Expo
