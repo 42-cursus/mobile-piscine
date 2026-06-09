@@ -27,6 +27,12 @@ export default function useCalculator() {
         return { current: "0", history: "", evaluated: false };
       }
 
+      if (current === "Error") {
+        current = "0";
+        history = "";
+        evaluated = false;
+      }
+
       if (label === "C") {
         if (evaluated) {
           return { current: "0", history, evaluated: false };
