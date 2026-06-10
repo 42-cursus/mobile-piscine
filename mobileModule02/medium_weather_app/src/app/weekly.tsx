@@ -103,6 +103,7 @@ const styles = StyleSheet.create({
   content: {
     padding: Spacing.three,
     gap: Spacing.four,
+    flexGrow: 1,
   },
 
   locationCard: {
