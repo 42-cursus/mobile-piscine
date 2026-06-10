@@ -18,9 +18,9 @@
    - Use Open-Meteo Geocoding API
 
 3. **ex02 (Fill the Views):**
-   - **Currently tab:** location, temp (°C), weather description, wind speed (km/h)
-   - **Today tab:** location, hourly list (time, temp, description, wind)
-   - **Weekly tab:** location, daily list (date, min/max temp, description)
+   - **Currently tab:** location (city name, region, and country), temp (°C), weather description (cloudy / sunny), wind speed (km/h)
+   - **Today tab:** location (city name, region, and country), hourly list (time, temp, description, wind)
+   - **Weekly tab:** location (city name, region, and country), daily list (date, min/max temp, description)
    - Stay on current tab after search
    - Remember last search data when switching tabs
    - Use Open-Meteo Weather Forecast API
