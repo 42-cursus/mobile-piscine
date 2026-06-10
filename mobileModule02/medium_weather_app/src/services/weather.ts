@@ -21,6 +21,7 @@ interface HourlyWeather {
   time: string;
   temperature_2m: number;
   wind_speed_10m: number;
+  wind_direction_10m: number;
   weather_code: number;
 }
 
@@ -43,7 +44,7 @@ export async function fetchWeather(
     longitude: String(lng),
     current:
       "temperature_2m,apparent_temperature,wind_speed_10m,wind_direction_10m,weather_code",
-    hourly: "temperature_2m,wind_speed_10m,weather_code",
+    hourly: "temperature_2m,wind_speed_10m,wind_direction_10m,weather_code",
     daily: "weather_code,temperature_2m_max,temperature_2m_min",
     timezone: "auto",
   });
@@ -75,6 +76,7 @@ export async function fetchWeather(
           time: t,
           temperature_2m: raw.hourly.temperature_2m[i],
           wind_speed_10m: raw.hourly.wind_speed_10m[i],
+          wind_direction_10m: raw.hourly.wind_direction_10m[i],
           weather_code: raw.hourly.weather_code[i],
         }),
       ),
