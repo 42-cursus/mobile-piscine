@@ -3,8 +3,8 @@ import { useState, useEffect } from "react";
 import { fetchSuggestions, GeocodingSuggestion } from "@/services/geocoding";
 
 export function useCitySuggestions(query: string) {
-  const [suggestions, setSuggestions] = useState<GeocodingSuggestion[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [suggestions, setSuggestions] = useState<GeocodingSuggestion[]>([]);
 
   // useEffect + setTimeout debounce here
   useEffect(() => {
