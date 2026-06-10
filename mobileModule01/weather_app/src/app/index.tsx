@@ -1,15 +1,16 @@
 import { WeatherContext } from "@/contexts/WeatherContext";
 import { useContext } from "react";
-import { View, Text, StyleSheet } from "react-native";
+import { Text, StyleSheet } from "react-native";
+import SwipeableScreen from "@/components/SwipeableScreen";
 
 export default function CurrentlyScreen() {
   const location = useContext(WeatherContext);
 
   return (
-    <View style={styles.container}>
+    <SwipeableScreen style={styles.container}>
       <Text>Currently</Text>
       {location && <Text>{location}</Text>}
-    </View>
+    </SwipeableScreen>
   );
 }
 

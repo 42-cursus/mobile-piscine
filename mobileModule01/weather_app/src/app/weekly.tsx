@@ -1,15 +1,16 @@
 import { WeatherContext } from "@/contexts/WeatherContext";
 import { useContext } from "react";
-import { Text, View, StyleSheet } from "react-native";
+import { Text, StyleSheet } from "react-native";
+import SwipeableScreen from "@/components/SwipeableScreen";
 
 export default function WeeklyScreen() {
   const location = useContext(WeatherContext);
 
   return (
-    <View style={styles.container}>
+    <SwipeableScreen style={styles.container}>
       <Text>Weekly</Text>
       {location && <Text>{location}</Text>}
-    </View>
+    </SwipeableScreen>
   );
 }
 

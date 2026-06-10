@@ -39,5 +39,6 @@ export const FontSizes = {
 } as const;
 
 export const WeatherDefaults = {
+  swipeThreshold: 50,
   searchBarHeight: 44,
 } as const;
