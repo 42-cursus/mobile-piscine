@@ -50,11 +50,15 @@ export async function fetchWeather(
 
   try {
     const res = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);
-    const raw = await res.json();
 
     if (!res.ok) {
-      throw new Error(raw.reason ?? "Weather API error");
+      const text = await res.text();
+      throw new Error(
+        `Weather API error (${res.status}): ${text.slice(0, 120)}`,
+      );
     }
+
+    const raw = await res.json();
 
     return {
       current: {
