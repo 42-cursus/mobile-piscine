@@ -1,13 +1,10 @@
-import { LocationContext } from "@/contexts/LocationContext";
+import { LocationData } from "@/contexts/LocationContext";
 import { fetchWeather, WeatherData } from "@/services/weather";
-import { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
-export function useWeather() {
+export function useWeather(location: LocationData | null) {
   const [isLoading, setIsLoading] = useState(false);
   const [weather, setWeather] = useState<WeatherData | null>(null);
-
-  // Get the location from the context
-  const { location } = useContext(LocationContext);
 
   useEffect(() => {
     if (!location) {
