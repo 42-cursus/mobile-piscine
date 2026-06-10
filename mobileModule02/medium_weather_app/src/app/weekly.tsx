@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { View, Text, StyleSheet, ScrollView, Platform } from "react-native";
+import { View, Text, StyleSheet, Platform } from "react-native";
 import { BorderRadius, FontSizes, Spacing, colors } from "@/constants/theme";
 import { LocationContext } from "@/contexts/LocationContext";
 import { WeatherContext } from "@/contexts/WeatherContext";
@@ -27,70 +27,72 @@ export default function WeeklyScreen() {
   const { weather, isLoading } = useContext(WeatherContext);
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      {isLoading ? (
-        <View style={styles.emptyBlock}>
-          <LoadingShimmer />
-        </View>
-      ) : weather ? (
-        <>
-          {/* Location header */}
-          {location && (
-            <GlassView style={styles.locationCard}>
-              <Text style={styles.locationName}>{location.address.city}</Text>
-              <Text style={styles.detail}>
-                {location.address.region}, {location.address.country}
-              </Text>
-            </GlassView>
-          )}
+    <View style={styles.container}>
+      <View style={styles.content}>
+        {isLoading ? (
+          <View style={styles.emptyBlock}>
+            <LoadingShimmer />
+          </View>
+        ) : weather ? (
+          <>
+            {/* Location header */}
+            {location && (
+              <GlassView style={styles.locationCard}>
+                <Text style={styles.locationName}>{location.address.city}</Text>
+                <Text style={styles.detail}>
+                  {location.address.region}, {location.address.country}
+                </Text>
+              </GlassView>
+            )}
 
-          {/* Daily list */}
-          <View style={styles.listCard}>
-            <Text style={styles.listTitle}>7-day forecast</Text>
+            {/* Daily list */}
+            <View style={styles.listCard}>
+              <Text style={styles.listTitle}>7-day forecast</Text>
 
-            {weather.daily.map((day, index) => {
-              const { dayName, day: dayNum, month } = formatDate(day.date);
-              return (
-                <View
-                  key={day.date}
-                  style={[
-                    styles.dayRow,
-                    index === weather.daily.length - 1 && styles.lastRow,
-                  ]}
-                >
-                  <View style={styles.dateBlock}>
-                    <Text style={styles.dayName}>{dayName}</Text>
-                    <Text style={styles.dayNum}>
-                      {dayNum} {month}
+              {weather.daily.map((day, index) => {
+                const { dayName, day: dayNum, month } = formatDate(day.date);
+                return (
+                  <View
+                    key={day.date}
+                    style={[
+                      styles.dayRow,
+                      index === weather.daily.length - 1 && styles.lastRow,
+                    ]}
+                  >
+                    <View style={styles.dateBlock}>
+                      <Text style={styles.dayName}>{dayName}</Text>
+                      <Text style={styles.dayNum}>
+                        {dayNum} {month}
+                      </Text>
+                    </View>
+                    <WeatherSymbol
+                      code={day.weather_code}
+                      size={20}
+                      tintColor={colors.primary}
+                    />
+                    <Text style={styles.dayDesc} numberOfLines={1}>
+                      {weatherDecode(day.weather_code)}
+                    </Text>
+                    <Text style={styles.tempMin}>
+                      {Math.round(day.temperature_2m_min)}°
+                    </Text>
+                    <Text style={styles.tempMax}>
+                      {Math.round(day.temperature_2m_max)}°
                     </Text>
                   </View>
-                  <WeatherSymbol
-                    code={day.weather_code}
-                    size={20}
-                    tintColor={colors.primary}
-                  />
-                  <Text style={styles.dayDesc} numberOfLines={1}>
-                    {weatherDecode(day.weather_code)}
-                  </Text>
-                  <Text style={styles.tempMin}>
-                    {Math.round(day.temperature_2m_min)}°
-                  </Text>
-                  <Text style={styles.tempMax}>
-                    {Math.round(day.temperature_2m_max)}°
-                  </Text>
-                </View>
-              );
-            })}
+                );
+              })}
+            </View>
+          </>
+        ) : (
+          <View style={styles.emptyBlock}>
+            <Text style={styles.emptyState}>
+              Search for a city to see weather
+            </Text>
           </View>
-        </>
-      ) : (
-        <View style={styles.emptyBlock}>
-          <Text style={styles.emptyState}>
-            Search for a city to see weather
-          </Text>
-        </View>
-      )}
-    </ScrollView>
+        )}
+      </View>
+    </View>
   );
 }
 
@@ -101,9 +103,9 @@ const styles = StyleSheet.create({
   },
 
   content: {
+    flex: 1,
     padding: Spacing.three,
     gap: Spacing.four,
-    flexGrow: 1,
   },
 
   locationCard: {
