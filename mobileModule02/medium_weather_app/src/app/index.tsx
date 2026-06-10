@@ -4,14 +4,10 @@ import { BorderRadius, FontSizes, Spacing, colors } from "@/constants/theme";
 import { LocationContext, LocationData } from "@/contexts/LocationContext";
 import { WeatherContext } from "@/contexts/WeatherContext";
 import { weatherDecode, WeatherData } from "@/services/weather";
+import WindArrow from "@/components/WindArrow";
 import WeatherSymbol from "@/components/WeatherSymbol";
 import LoadingShimmer from "@/components/LoadingShimmer";
 import { GlassView } from "expo-glass-effect";
-
-function windArrow(degrees: number): string {
-  const arrows = ["↑", "↗", "→", "↘", "↓", "↙", "←", "↖"];
-  return arrows[Math.round(degrees / 45) % 8];
-}
 
 function Separator() {
   return <Text style={styles.separator}>— — — — —</Text>;
@@ -58,9 +54,7 @@ function WeatherCard({
           <Text style={styles.detailValue}>
             {weather.current.wind_speed_10m} km/h
           </Text>
-          <Text style={styles.windArrow}>
-            {windArrow(weather.current.wind_direction_10m)}
-          </Text>
+          <WindArrow degrees={weather.current.wind_direction_10m} />
         </View>
       </View>
 
@@ -179,11 +173,6 @@ const styles = StyleSheet.create({
     fontSize: FontSizes.small,
     color: colors.text,
     fontWeight: "500",
-  },
-
-  windArrow: {
-    fontSize: FontSizes.medium,
-    color: colors.primary,
   },
 
   location: {
