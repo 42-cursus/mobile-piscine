@@ -10,7 +10,8 @@ export default function CurrentlyScreen() {
       <Text>Currently</Text>
       {location && (
         <Text>
-          {location.coords.latitude}, {location.coords.longitude}
+          {location.coords.latitude.toFixed(5)},{" "}
+          {location.coords.longitude.toFixed(5)}
         </Text>
       )}
     </View>
