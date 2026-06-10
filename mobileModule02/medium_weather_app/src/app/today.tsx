@@ -16,9 +16,10 @@ function formatHour(iso: string): string {
   return timePart.slice(0, 5);
 }
 
-function isToday(iso: string): boolean {
-  const now = new Date();
-  const localDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+function isToday(iso: string, currentTime: string): boolean {
+  // Use the API's own current time (location-local timezone) instead of
+  // the device clock, so the comparison works regardless of where you are.
+  const localDate = currentTime.split("T")[0];
   return iso.startsWith(localDate);
 }
 
@@ -27,7 +28,10 @@ export default function TodayScreen() {
   const { weather, isLoading } = useContext(WeatherContext);
 
   const todayHours = useMemo(
-    () => (weather ? weather.hourly.filter((h) => isToday(h.time)) : []),
+    () =>
+      weather
+        ? weather.hourly.filter((h) => isToday(h.time, weather.current.time))
+        : [],
     [weather],
   );
 
