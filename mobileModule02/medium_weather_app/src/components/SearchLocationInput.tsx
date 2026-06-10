@@ -16,7 +16,10 @@ import {
   Spacing,
   WeatherDefaults,
 } from "@/constants/theme";
-import { LocationContext } from "@/contexts/LocationContext";
+import { GeocodingSuggestion } from "@/services/geocoding";
+import { LocationContext, LocationData } from "@/contexts/LocationContext";
+import { useCitySuggestions } from "@/hooks/useCitySuggestions";
+import CitySuggestions from "./CitySuggestions";
 
 interface Props {
   query: string;
@@ -31,6 +34,35 @@ export default function SearchLocationInput({
 }: Props) {
   const [isLocating, setIsLocating] = useState(false);
   const { setLocation } = useContext(LocationContext);
+  const { suggestions, isLoading } = useCitySuggestions(value);
+
+  const handleSelectSuggestion = (suggestion: GeocodingSuggestion) => {
+    const parts = [
+      suggestion.city,
+      suggestion.region,
+      suggestion.country,
+    ].filter(Boolean);
+
+    const label = parts.join(", ");
+    setQuery(label);
+
+    setLocation({
+      coords: {
+        latitude: suggestion.latitude,
+        longitude: suggestion.longitude,
+      },
+      address: {
+        streetNumber: null,
+        street: null,
+        district: null,
+        city: suggestion.city,
+        region: suggestion.region,
+        country: suggestion.country,
+      },
+      timestamp: Date.now(),
+      label,
+    });
+  };
 
   const handleLocateMe = async () => {
     setIsLocating(true);
@@ -89,35 +121,45 @@ export default function SearchLocationInput({
   };
 
   return (
-    <View style={styles.container}>
-      <TextInput
-        style={styles.input}
-        value={value}
-        onChangeText={setQuery}
-        placeholder={placeholder}
-        placeholderTextColor={colors.textMuted}
-        returnKeyType="search"
+    <View style={styles.wrapper}>
+      <View style={styles.container}>
+        <TextInput
+          style={styles.input}
+          value={value}
+          onChangeText={setQuery}
+          placeholder={placeholder}
+          placeholderTextColor={colors.textMuted}
+          returnKeyType="search"
+        />
+        <Pressable onPress={handleLocateMe} disabled={isLocating} hitSlop={8}>
+          {isLocating ? (
+            <ActivityIndicator size="small" color={colors.primary} />
+          ) : (
+            <SymbolView
+              name={{
+                ios: "location.fill",
+                android: "my_location",
+                web: "my_location",
+              }}
+              tintColor={colors.textMuted}
+              size={20}
+            />
+          )}
+        </Pressable>
+      </View>
+      <CitySuggestions
+        suggestions={suggestions}
+        onSelect={handleSelectSuggestion}
       />
-      <Pressable onPress={handleLocateMe} disabled={isLocating} hitSlop={8}>
-        {isLocating ? (
-          <ActivityIndicator size="small" color={colors.primary} />
-        ) : (
-          <SymbolView
-            name={{
-              ios: "location.fill",
-              android: "my_location",
-              web: "my_location",
-            }}
-            tintColor={colors.textMuted}
-            size={20}
-          />
-        )}
-      </Pressable>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  wrapper: {
+    position: "relative",
+    zIndex: 1,
+  },
   container: {
     flexDirection: "row",
     alignItems: "center",
