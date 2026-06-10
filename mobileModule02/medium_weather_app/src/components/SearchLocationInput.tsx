@@ -58,7 +58,9 @@ export default function SearchLocationInput({
     ].filter(Boolean);
 
     const label = parts.join(", ");
-    setQuery(label);
+    // Clear the search input so the keyboard has no text to autocorrect.
+    // The city name is already shown in the location card on each tab.
+    setQuery("");
     setSearchQuery("");
 
     setLocation({
@@ -146,6 +148,10 @@ export default function SearchLocationInput({
           placeholder={placeholder}
           placeholderTextColor={colors.textMuted}
           returnKeyType="search"
+          autoCorrect={false}
+          autoComplete="off"
+          spellCheck={false}
+          importantForAutofill="no"
         />
         {value.length > 0 && (
           <Pressable onPress={handleClear} hitSlop={8}>
