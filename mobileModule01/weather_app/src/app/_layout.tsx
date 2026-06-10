@@ -9,10 +9,10 @@ export default function Layout() {
 
   return (
     <SafeAreaProvider>
-      <WeatherContext value={query}>
+      <WeatherContext.Provider value={query}>
         <TopBar query={query} onChangeText={setQuery} />
         <AppTabs />
-      </WeatherContext>
+      </WeatherContext.Provider>
     </SafeAreaProvider>
   );
 }
