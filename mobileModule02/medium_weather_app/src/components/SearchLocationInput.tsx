@@ -98,8 +98,6 @@ export default function SearchLocationInput({
         longitude: loc.coords.longitude,
       });
 
-      console.log("Address components:", loc, address);
-
       if (address) {
         const parts = [address.city, address.region, address.country].filter(
           Boolean,
@@ -108,7 +106,7 @@ export default function SearchLocationInput({
         setQuery(formattedAddress);
         setSearchQuery("");
 
-        setLocation({
+        const newLocation: LocationData = {
           coords: {
             latitude: loc.coords.latitude,
             longitude: loc.coords.longitude,
@@ -116,7 +114,9 @@ export default function SearchLocationInput({
           address: { ...address },
           timestamp: loc.timestamp ?? Date.now(),
           label: formattedAddress,
-        });
+        };
+        console.log("Location set to", newLocation);
+        setLocation(newLocation);
       }
     } catch {
       Alert.alert(
