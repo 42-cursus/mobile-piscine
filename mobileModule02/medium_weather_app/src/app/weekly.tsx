@@ -6,6 +6,7 @@ import { WeatherContext } from "@/contexts/WeatherContext";
 import { weatherDecode } from "@/services/weather";
 import WeatherSymbol from "@/components/WeatherSymbol";
 import LoadingShimmer from "@/components/LoadingShimmer";
+import ErrorMessage from "@/components/ErrorMessage";
 import { GlassView } from "expo-glass-effect";
 
 const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -24,7 +25,7 @@ function formatDate(iso: string): {
 
 export default function WeeklyScreen() {
   const { location } = useContext(LocationContext);
-  const { weather, isLoading } = useContext(WeatherContext);
+  const { weather, isLoading, error } = useContext(WeatherContext);
 
   return (
     <View style={styles.container}>
@@ -33,6 +34,8 @@ export default function WeeklyScreen() {
           <View style={styles.emptyBlock}>
             <LoadingShimmer />
           </View>
+        ) : error ? (
+          <ErrorMessage message={error} />
         ) : weather ? (
           <>
             {/* Location header */}

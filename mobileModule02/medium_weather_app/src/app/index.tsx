@@ -7,6 +7,7 @@ import { weatherDecode, WeatherData } from "@/services/weather";
 import WindArrow from "@/components/WindArrow";
 import WeatherSymbol from "@/components/WeatherSymbol";
 import LoadingShimmer from "@/components/LoadingShimmer";
+import ErrorMessage from "@/components/ErrorMessage";
 import { GlassView } from "expo-glass-effect";
 
 function Separator() {
@@ -74,7 +75,7 @@ function WeatherCard({
 
 export default function CurrentlyScreen() {
   const { location } = useContext(LocationContext);
-  const { weather, isLoading } = useContext(WeatherContext);
+  const { weather, isLoading, error } = useContext(WeatherContext);
 
   return (
     <View style={styles.container}>
@@ -82,6 +83,8 @@ export default function CurrentlyScreen() {
         <View style={styles.emptyBlock}>
           <LoadingShimmer />
         </View>
+      ) : error ? (
+        <ErrorMessage message={error} />
       ) : weather ? (
         Platform.OS === "ios" ? (
           <GlassView style={styles.glassCard}>
