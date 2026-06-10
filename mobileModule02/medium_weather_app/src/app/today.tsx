@@ -4,6 +4,7 @@ import { BorderRadius, FontSizes, Spacing, colors } from "@/constants/theme";
 import { LocationContext } from "@/contexts/LocationContext";
 import { WeatherContext } from "@/contexts/WeatherContext";
 import { weatherDecode } from "@/services/weather";
+import WindArrow from "@/components/WindArrow";
 import WeatherSymbol from "@/components/WeatherSymbol";
 import LoadingShimmer from "@/components/LoadingShimmer";
 import { GlassView } from "expo-glass-effect";
@@ -79,6 +80,7 @@ export default function TodayScreen() {
                   {weatherDecode(hour.weather_code)}
                 </Text>
                 <Text style={styles.hourWind}>{hour.wind_speed_10m} km/h</Text>
+                <WindArrow degrees={hour.wind_direction_10m} size={16} />
               </View>
             ))}
           </View>
