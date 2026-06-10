@@ -45,15 +45,17 @@ export async function fetchSuggestions(
     }
 
     // 5. Map to our type, or return empty array
-    return data.results.map((item: any) => ({
-      id: item.id,
-      latitude: item.latitude,
-      longitude: item.longitude,
-      city: item.name,
-      region: item.admin1 || null, // region/state might be in admin1
-      country: item.country,
-      country_code: item.country_code,
-    }));
+    return data.results.map(
+      (item: any): GeocodingSuggestion => ({
+        id: item.id,
+        latitude: item.latitude,
+        longitude: item.longitude,
+        city: item.name,
+        region: item.admin1 || null, // region/state might be in admin1
+        country: item.country,
+        country_code: item.country_code,
+      }),
+    );
   } catch (error) {
     console.error("Network error while fetching geocoding suggestions:", error);
     return [];
