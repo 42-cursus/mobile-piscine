@@ -10,13 +10,13 @@ import { WeatherContext } from "@/contexts/WeatherContext";
 export default function Layout() {
   const [query, setQuery] = useState("");
   const [location, setLocation] = useState<LocationData | null>(null);
-  const { weather, isLoading } = useWeather(location);
+  const { weather, isLoading, error } = useWeather(location);
 
   return (
     <SafeAreaProvider>
       <SearchContext value={{ query, setQuery }}>
         <LocationContext value={{ location, setLocation }}>
-          <WeatherContext value={{ weather, isLoading }}>
+          <WeatherContext value={{ weather, isLoading, error }}>
             <TopBar />
             <AppTabs />
           </WeatherContext>
