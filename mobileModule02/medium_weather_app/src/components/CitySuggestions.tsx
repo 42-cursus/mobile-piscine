@@ -27,7 +27,11 @@ export default function CitySuggestions({ suggestions, onSelect }: Props) {
     return (
       <Pressable
         key={suggestion.id}
-        style={styles.row}
+        style={{
+          ...styles.row,
+          borderBottomWidth:
+            index === suggestions.length - 1 ? 0 : StyleSheet.hairlineWidth,
+        }}
         onPress={() => onSelect(suggestion)}
       >
         <Text style={styles.text}>{parts.join(", ")}</Text>
@@ -62,7 +66,6 @@ const styles = StyleSheet.create({
   row: {
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.two,
-    borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: colors.background,
   },
   text: {
