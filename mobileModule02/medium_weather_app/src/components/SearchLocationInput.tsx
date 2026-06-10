@@ -34,7 +34,13 @@ export default function SearchLocationInput({
 }: Props) {
   const [isLocating, setIsLocating] = useState(false);
   const { setLocation } = useContext(LocationContext);
-  const { suggestions, isLoading } = useCitySuggestions(value);
+  const [searchQuery, setSearchQuery] = useState(value);
+  const { suggestions } = useCitySuggestions(searchQuery);
+
+  const handleChangeText = (text: string) => {
+    setQuery(text);
+    setSearchQuery(text);
+  };
 
   const handleSelectSuggestion = (suggestion: GeocodingSuggestion) => {
     const parts = [
@@ -45,6 +51,7 @@ export default function SearchLocationInput({
 
     const label = parts.join(", ");
     setQuery(label);
+    setSearchQuery("");
 
     setLocation({
       coords: {
@@ -99,6 +106,7 @@ export default function SearchLocationInput({
         );
         const formattedAddress = parts.join(", ");
         setQuery(formattedAddress);
+        setSearchQuery("");
 
         setLocation({
           coords: {
@@ -126,7 +134,7 @@ export default function SearchLocationInput({
         <TextInput
           style={styles.input}
           value={value}
-          onChangeText={setQuery}
+          onChangeText={handleChangeText}
           placeholder={placeholder}
           placeholderTextColor={colors.textMuted}
           returnKeyType="search"
