@@ -2,6 +2,7 @@ export const colors = {
   background: "#141414",
   backgroundLight: "#333333",
   backgroundDark: "#070707",
+  border: "#a5a5a530",
 
   primary: "#ff8c61",
 
