@@ -39,7 +39,8 @@ export async function fetchSuggestions(
     // 4. Parse JSON, extract results
     const data = await response.json();
     if (!data.results || !Array.isArray(data.results)) {
-      console.error("Unexpected geocoding API response format:", data);
+      // console.error("Unexpected geocoding API response format:", data);
+      console.warn("No results found for geocoding query:", query);
       return [];
     }
 
