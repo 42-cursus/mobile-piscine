@@ -6,6 +6,7 @@ import {
   StyleSheet,
   ActivityIndicator,
   Alert,
+  Keyboard,
 } from "react-native";
 import * as Location from "expo-location";
 import { SymbolView } from "expo-symbols";
@@ -43,6 +44,8 @@ export default function SearchLocationInput({
   };
 
   const handleSelectSuggestion = (suggestion: GeocodingSuggestion) => {
+    Keyboard.dismiss();
+
     const parts = [
       suggestion.city,
       suggestion.region,
