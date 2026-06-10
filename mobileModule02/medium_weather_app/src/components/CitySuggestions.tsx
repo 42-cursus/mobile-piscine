@@ -42,7 +42,11 @@ export default function CitySuggestions({ suggestions, onSelect }: Props) {
   // GlassView is iOS-only; fall back to a solid View elsewhere
   if (Platform.OS === "ios") {
     return (
-      <GlassView style={styles.dropdown} isInteractive>
+      <GlassView
+        style={styles.dropdown}
+        isInteractive
+        glassEffectStyle={"regular"}
+      >
         {rows}
       </GlassView>
     );
@@ -59,6 +63,8 @@ const styles = StyleSheet.create({
     right: 0,
     borderRadius: BorderRadius.large,
     overflow: "hidden",
+    gap: Spacing.one,
+    paddingVertical: Spacing.one,
   },
   dropdownAndroid: {
     backgroundColor: colors.backgroundLight,
