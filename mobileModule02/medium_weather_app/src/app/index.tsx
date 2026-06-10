@@ -1,10 +1,11 @@
+import { useContext } from "react";
+import { View, Text, StyleSheet, Platform } from "react-native";
 import { BorderRadius, FontSizes, Spacing, colors } from "@/constants/theme";
 import { LocationContext, LocationData } from "@/contexts/LocationContext";
 import { WeatherContext } from "@/contexts/WeatherContext";
 import { weatherDecode, WeatherData } from "@/services/weather";
-import { useContext } from "react";
-import { View, Text, StyleSheet, Platform } from "react-native";
 import WeatherSymbol from "@/components/WeatherSymbol";
+import LoadingShimmer from "@/components/LoadingShimmer";
 import { GlassView } from "expo-glass-effect";
 
 function windArrow(degrees: number): string {
@@ -83,18 +84,21 @@ export default function CurrentlyScreen() {
 
   return (
     <View style={styles.container}>
-      {weather && Platform.OS === "ios" && (
-        <GlassView style={styles.glassCard}>
-          <WeatherCard weather={weather} location={location} />
-        </GlassView>
-      )}
-      {weather && Platform.OS !== "ios" && (
-        <View style={styles.flatCard}>
-          <WeatherCard weather={weather} location={location} />
+      {isLoading ? (
+        <View style={styles.emptyBlock}>
+          <LoadingShimmer />
         </View>
-      )}
-
-      {!weather && !isLoading && (
+      ) : weather ? (
+        Platform.OS === "ios" ? (
+          <GlassView style={styles.glassCard}>
+            <WeatherCard weather={weather} location={location} />
+          </GlassView>
+        ) : (
+          <View style={styles.flatCard}>
+            <WeatherCard weather={weather} location={location} />
+          </View>
+        )
+      ) : (
         <View style={styles.emptyBlock}>
           <Text style={styles.emptyState}>
             Search for a city to see weather
