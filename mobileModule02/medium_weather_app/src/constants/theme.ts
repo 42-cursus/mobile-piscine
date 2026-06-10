@@ -32,6 +32,7 @@ export const BorderRadius = {
 } as const;
 
 export const FontSizes = {
+  xsmall: 12,
   small: 16,
   medium: 24,
   large: 32,
