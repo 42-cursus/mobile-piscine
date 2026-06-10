@@ -24,7 +24,7 @@ interface HourlyWeather {
   weather_code: number;
 }
 
-interface WeatherData {
+export interface WeatherData {
   current: CurrentWeather;
   daily: DailyWeather[];
   hourly: HourlyWeather[];
