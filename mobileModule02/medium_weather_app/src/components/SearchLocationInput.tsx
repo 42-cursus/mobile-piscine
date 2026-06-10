@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import {
   View,
   TextInput,
@@ -16,19 +16,21 @@ import {
   Spacing,
   WeatherDefaults,
 } from "@/constants/theme";
+import { LocationContext } from "@/contexts/LocationContext";
 
 interface Props {
   query: string;
-  onChangeText: (text: string) => void;
+  onQueryChange: (text: string) => void;
   placeholder?: string;
 }
 
 export default function SearchLocationInput({
   query: value,
-  onChangeText,
+  onQueryChange: setQuery,
   placeholder = "Search for a city",
 }: Props) {
   const [isLocating, setIsLocating] = useState(false);
+  const { setLocation } = useContext(LocationContext);
 
   const handleLocateMe = async () => {
     setIsLocating(true);
@@ -57,11 +59,24 @@ export default function SearchLocationInput({
         longitude: loc.coords.longitude,
       });
 
+      console.log("Address components:", loc, address);
+
       if (address) {
         const parts = [address.city, address.region, address.country].filter(
           Boolean,
         );
-        onChangeText(parts.join(", "));
+        const formattedAddress = parts.join(", ");
+        setQuery(formattedAddress);
+
+        setLocation({
+          coords: {
+            latitude: loc.coords.latitude,
+            longitude: loc.coords.longitude,
+          },
+          address: { ...address },
+          timestamp: loc.timestamp ?? Date.now(),
+          label: formattedAddress,
+        });
       }
     } catch {
       Alert.alert(
@@ -78,7 +93,7 @@ export default function SearchLocationInput({
       <TextInput
         style={styles.input}
         value={value}
-        onChangeText={onChangeText}
+        onChangeText={setQuery}
         placeholder={placeholder}
         placeholderTextColor={colors.textMuted}
         returnKeyType="search"

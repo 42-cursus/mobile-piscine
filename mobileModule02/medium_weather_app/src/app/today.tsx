@@ -1,14 +1,18 @@
-import { WeatherContext } from "@/contexts/WeatherContext";
+import { LocationContext } from "@/contexts/LocationContext";
 import { useContext } from "react";
 import { Text, View, StyleSheet } from "react-native";
 
 export default function TodayScreen() {
-  const location = useContext(WeatherContext);
+  const { location } = useContext(LocationContext);
 
   return (
     <View style={styles.container}>
       <Text>Today</Text>
-      {location && <Text>{location}</Text>}
+      {location && (
+        <Text>
+          {location.coords.latitude}, {location.coords.longitude}
+        </Text>
+      )}
     </View>
   );
 }

@@ -2,14 +2,12 @@ import { StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors, Spacing } from "@/constants/theme";
 import SearchLocationInput from "@/components/SearchLocationInput";
+import { useContext } from "react";
+import { SearchContext } from "@/contexts/SearchContext";
 
-interface Props {
-  query: string;
-  onChangeText: (text: string) => void;
-}
-
-export default function TopBar({ query, onChangeText }: Props) {
+export default function TopBar() {
   const insets = useSafeAreaInsets();
+  const { query, setQuery } = useContext(SearchContext);
 
   return (
     <View
@@ -21,7 +19,7 @@ export default function TopBar({ query, onChangeText }: Props) {
         },
       ]}
     >
-      <SearchLocationInput query={query} onChangeText={onChangeText} />
+      <SearchLocationInput query={query} onQueryChange={setQuery} />
     </View>
   );
 }
