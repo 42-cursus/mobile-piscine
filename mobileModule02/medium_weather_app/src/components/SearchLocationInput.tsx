@@ -43,6 +43,11 @@ export default function SearchLocationInput({
     setSearchQuery(text);
   };
 
+  const handleClear = () => {
+    setQuery("");
+    setSearchQuery("");
+  };
+
   const handleSelectSuggestion = (suggestion: GeocodingSuggestion) => {
     Keyboard.dismiss();
 
@@ -142,6 +147,19 @@ export default function SearchLocationInput({
           placeholderTextColor={colors.textMuted}
           returnKeyType="search"
         />
+        {value.length > 0 && (
+          <Pressable onPress={handleClear} hitSlop={8}>
+            <SymbolView
+              name={{
+                ios: "xmark.circle.fill",
+                android: "cancel",
+                web: "cancel",
+              }}
+              tintColor={colors.textMuted}
+              size={18}
+            />
+          </Pressable>
+        )}
         <Pressable onPress={handleLocateMe} disabled={isLocating} hitSlop={8}>
           {isLocating ? (
             <ActivityIndicator size="small" color={colors.primary} />
