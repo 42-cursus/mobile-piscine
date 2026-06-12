@@ -27,9 +27,9 @@ const weatherIcons: Record<number, { ios: string; android: string }> = {
   82: { ios: "cloud.heavyrain", android: "rainy" },
   85: { ios: "snowflake", android: "snowing" },
   86: { ios: "snowflake", android: "snowing" },
-  95: { ios: "cloud.bolt.rain", android: "storm" },
-  96: { ios: "cloud.bolt.rain", android: "storm" },
-  99: { ios: "cloud.bolt.rain", android: "storm" },
+  95: { ios: "cloud.bolt.rain", android: "thunderstorm" },
+  96: { ios: "cloud.bolt.rain", android: "thunderstorm" },
+  99: { ios: "cloud.bolt.rain", android: "thunderstorm" },
 };
 
 function weatherIconName(code: number) {
