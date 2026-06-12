@@ -1,13 +1,14 @@
-// useCitySuggestions.ts
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { fetchSuggestions, GeocodingSuggestion } from "@/services/geocoding";
 
 export function useCitySuggestions(query: string) {
   const [isLoading, setIsLoading] = useState(false);
   const [suggestions, setSuggestions] = useState<GeocodingSuggestion[]>([]);
+  const mountedRef = useRef(true);
 
-  // useEffect + setTimeout debounce here
   useEffect(() => {
+    mountedRef.current = true;
+
     if (query.trim().length < 2) {
       setSuggestions([]);
       setIsLoading(false);
@@ -19,15 +20,24 @@ export function useCitySuggestions(query: string) {
     const timer = setTimeout(async () => {
       try {
         const result = await fetchSuggestions(query);
-        setSuggestions(result);
-      } catch (error) {
-        setSuggestions([]);
+        if (mountedRef.current) {
+          setSuggestions(result);
+        }
+      } catch {
+        if (mountedRef.current) {
+          setSuggestions([]);
+        }
       } finally {
-        setIsLoading(false);
+        if (mountedRef.current) {
+          setIsLoading(false);
+        }
       }
     }, 300);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      mountedRef.current = false;
+    };
   }, [query]);
 
   return { suggestions, isLoading };
