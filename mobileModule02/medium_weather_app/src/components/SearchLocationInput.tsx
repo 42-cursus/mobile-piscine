@@ -121,7 +121,14 @@ export default function SearchLocationInput({
             latitude: loc.coords.latitude,
             longitude: loc.coords.longitude,
           },
-          address: { ...address },
+          address: {
+            streetNumber: address.streetNumber ?? null,
+            street: address.street ?? null,
+            district: address.district ?? null,
+            city: address.city ?? null,
+            region: address.region ?? null,
+            country: address.country ?? null,
+          },
           timestamp: loc.timestamp ?? Date.now(),
           label: formattedAddress,
         };
