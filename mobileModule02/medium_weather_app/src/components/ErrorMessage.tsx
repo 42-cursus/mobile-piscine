@@ -10,7 +10,11 @@ export default function ErrorMessage({ message }: Props) {
   return (
     <View style={styles.container}>
       <SymbolView
-        name={{ ios: "exclamationmark.triangle", android: "warning", web: "warning" }}
+        name={{
+          ios: "exclamationmark.triangle",
+          android: "warning",
+          web: "warning",
+        }}
         tintColor={colors.primary}
         size={24}
       />

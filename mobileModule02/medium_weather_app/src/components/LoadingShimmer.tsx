@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { StyleSheet } from "react-native";
 import ShimmerText from "react-native-shimmer-text";
-import { FontSizes, colors } from "@/constants/theme";
+import { colors } from "@/constants/theme";
 
 const LOADING_PHRASES = [
   "Summoning the clouds...",

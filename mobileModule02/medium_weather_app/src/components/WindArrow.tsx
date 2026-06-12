@@ -17,7 +17,11 @@ interface Props {
  * Displays a directional arrow for wind bearing.
  * 0° → ↑, 90° → →, 180° → ↓, 270° → ←, etc.
  */
-export default function WindArrow({ degrees, size = 20, color = colors.primary }: Props) {
+export default function WindArrow({
+  degrees,
+  size = 20,
+  color = colors.primary,
+}: Props) {
   return (
     <Text style={{ fontSize: size, color }}>{arrowForDegrees(degrees)}</Text>
   );
