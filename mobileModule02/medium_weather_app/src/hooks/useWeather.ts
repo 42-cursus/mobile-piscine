@@ -28,6 +28,10 @@ export function useWeather(location: LocationData | null) {
           );
         }
       })
+      .catch(() => {
+        setWeather(null);
+        setError("A network error occurred while fetching weather data.");
+      })
       .finally(() => setIsLoading(false));
   }, [location]);
 
