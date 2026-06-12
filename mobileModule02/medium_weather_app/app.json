@@ -21,6 +21,12 @@
             "imageWidth": 76
           }
         }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow weather_app to use your location."
+        }
       ]
     ],
     "experiments": {
