@@ -16,7 +16,11 @@ interface Props {
   tintColor?: string;
 }
 
-export default function WeatherSymbol({ code, size = 35, tintColor = colors.text }: Props) {
+export default function WeatherSymbol({
+  code,
+  size = 35,
+  tintColor = colors.text,
+}: Props) {
   const name = weatherIconName(code);
   return (
     <SymbolView
