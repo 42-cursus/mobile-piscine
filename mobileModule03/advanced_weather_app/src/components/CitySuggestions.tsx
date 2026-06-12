@@ -18,12 +18,6 @@ export default function CitySuggestions({ suggestions, onSelect }: Props) {
   if (suggestions.length === 0) return null;
 
   const rows = suggestions.map((suggestion, index) => {
-    const parts = [
-      suggestion.city,
-      suggestion.region,
-      suggestion.country,
-    ].filter(Boolean);
-
     return (
       <Pressable
         key={suggestion.id}
@@ -34,7 +28,10 @@ export default function CitySuggestions({ suggestions, onSelect }: Props) {
         }}
         onPress={() => onSelect(suggestion)}
       >
-        <Text style={styles.text}>{parts.join(", ")}</Text>
+        <Text style={styles.city}>{suggestion.city}, </Text>
+        <Text style={styles.text}>
+          {[suggestion.region, suggestion.country].filter(Boolean).join(", ")}
+        </Text>
       </Pressable>
     );
   });
@@ -70,12 +67,19 @@ const styles = StyleSheet.create({
     backgroundColor: colors.backgroundLight,
   },
   row: {
+    flexDirection: "row",
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.two,
     borderBottomColor: colors.background,
   },
-  text: {
+
+  city: {
+    fontWeight: "bold",
     color: colors.text,
+    fontSize: FontSizes.small,
+  },
+  text: {
+    color: colors.textMuted,
     fontSize: FontSizes.small,
   },
 });
