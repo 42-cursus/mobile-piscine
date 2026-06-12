@@ -1,6 +1,6 @@
 import { View, Text, StyleSheet } from "react-native";
 import { Link } from "expo-router";
-import { colors, FontSizes } from "@/constants/theme";
+import { BorderRadius, Spacing, colors, FontSizes } from "@/constants/theme";
 
 export default function NotFoundScreen() {
   return (
@@ -19,7 +19,8 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    gap: 8,
+    gap: Spacing.two,
+    backgroundColor: colors.background,
   },
   title: {
     fontSize: FontSizes.xlarge,
@@ -30,11 +31,11 @@ const styles = StyleSheet.create({
     color: colors.textMuted,
   },
   link: {
-    marginTop: 16,
-    paddingVertical: 8,
-    paddingHorizontal: 16,
-    borderRadius: 8,
-    backgroundColor: "#ff8c61",
+    marginTop: Spacing.three,
+    paddingVertical: Spacing.two,
+    paddingHorizontal: Spacing.four,
+    borderRadius: BorderRadius.medium,
+    backgroundColor: colors.primary,
   },
   linkText: {
     color: colors.text,
