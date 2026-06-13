@@ -20,8 +20,8 @@ export const colors = {
   primary: "#ff8c61",
 
   function: "#d0d0d0",
-  text: "#464646",
-  textMuted: "#888888",
+  text: "#3b3b3b",
+  textMuted: "#585858",
 } as const;
 
 export const Spacing = {
