@@ -54,6 +54,17 @@ export const WeatherDefaults = {
   searchBarHeight: 44,
 } as const;
 
+export const WindConfig = {
+  calm: 1,
+  breezy: 1.3,
+  strong: 1.8,
+  stormy: 2.5,
+  breezyThreshold: 10,
+  strongThreshold: 30,
+  stormyThreshold: 50,
+  cloudSpeedVariation: 0.2,
+} as const;
+
 /**
  * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
  * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.

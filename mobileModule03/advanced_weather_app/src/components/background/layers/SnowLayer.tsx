@@ -56,9 +56,10 @@ function SnowFlake({ x, y, size, speed, sway, delay }: FlakeProps) {
 
 type SnowLayerProps = {
   flakes?: number;
+  windSpeed?: number;
 };
 
-export default function SnowLayer({ flakes = 30 }: SnowLayerProps) {
+export default function SnowLayer({ flakes = 30, windSpeed = 1 }: SnowLayerProps) {
   const { width, height } = useWindowDimensions();
 
   const snowFlakes = useMemo(() => {
@@ -68,13 +69,13 @@ export default function SnowLayer({ flakes = 30 }: SnowLayerProps) {
         x: Math.random() * width,
         y: Math.random() * -100,
         size: 2 + Math.random() * 3,
-        speed: 3000 + Math.random() * 4000,
+        speed: (3000 + Math.random() * 4000) / windSpeed,
         sway: -15 + Math.random() * 30,
         delay: Math.random() * 5000,
       });
     }
     return items;
-  }, [flakes, width]);
+  }, [flakes, width, windSpeed]);
 
   return (
     <View style={styles.container} pointerEvents="none">

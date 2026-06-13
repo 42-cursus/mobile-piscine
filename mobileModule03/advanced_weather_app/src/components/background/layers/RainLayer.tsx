@@ -55,9 +55,10 @@ function RainDrop({ x, y, length, speed, delay }: DropProps) {
 
 type RainLayerProps = {
   drops?: number;
+  windSpeed?: number;
 };
 
-export default function RainLayer({ drops = 30 }: RainLayerProps) {
+export default function RainLayer({ drops = 30, windSpeed = 1 }: RainLayerProps) {
   const { width, height } = useWindowDimensions();
 
   const rainDrops = useMemo(() => {
@@ -67,12 +68,12 @@ export default function RainLayer({ drops = 30 }: RainLayerProps) {
         x: Math.random() * width,
         y: Math.random() * -200,
         length: 8 + Math.random() * 12,
-        speed: 600 + Math.random() * 400,
+        speed: (600 + Math.random() * 400) / windSpeed,
         delay: Math.random() * 2000,
       });
     }
     return items;
-  }, [drops, width]);
+  }, [drops, width, windSpeed]);
 
   return (
     <View style={styles.container} pointerEvents="none">

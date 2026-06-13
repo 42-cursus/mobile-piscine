@@ -6,10 +6,14 @@ import Animated, {
   useAnimatedProps,
   withRepeat,
   withTiming,
+  cancelAnimation,
   Easing,
 } from "react-native-reanimated";
+import { WindConfig } from "@/constants/theme";
 
 const AnimatedG = Animated.createAnimatedComponent(G);
+
+const CLOUD_VISUAL_WIDTH = 64;
 
 type CloudProps = {
   x: number;
@@ -17,21 +21,52 @@ type CloudProps = {
   scale: number;
   duration: number;
   delay: number;
+  width: number;
+  direction: number;
+  windSpeed: number;
+  speed: number;
 };
 
-function Cloud({ x, y, scale, duration, delay }: CloudProps) {
-  const offsetX = useSharedValue(0);
+function Cloud({
+  x,
+  y,
+  scale,
+  duration,
+  delay,
+  width,
+  direction,
+  windSpeed,
+  speed,
+}: CloudProps) {
+  const cloudWidth = CLOUD_VISUAL_WIDTH * scale;
+
+  const leftOffscreen = -x - cloudWidth - 50;
+  const rightOffscreen = width - x + 50;
+
+  const startOffset = direction === 1 ? leftOffscreen : rightOffscreen;
+  const endOffset = direction === 1 ? rightOffscreen : leftOffscreen;
+
+  const offsetX = useSharedValue(startOffset);
 
   useEffect(() => {
+    const adjustedDuration = duration / (windSpeed * speed);
     const timeout = setTimeout(() => {
+      cancelAnimation(offsetX);
+      offsetX.value = startOffset;
       offsetX.value = withRepeat(
-        withTiming(40, { duration, easing: Easing.inOut(Easing.sin) }),
+        withTiming(endOffset, {
+          duration: adjustedDuration,
+          easing: Easing.linear,
+        }),
         -1,
-        true,
+        false,
       );
     }, delay);
-    return () => clearTimeout(timeout);
-  }, []);
+    return () => {
+      clearTimeout(timeout);
+      cancelAnimation(offsetX);
+    };
+  }, [windSpeed, duration, delay, startOffset, endOffset]);
 
   const animatedProps = useAnimatedProps(() => ({
     transform: `translate(${offsetX.value}, 0)`,
@@ -40,7 +75,6 @@ function Cloud({ x, y, scale, duration, delay }: CloudProps) {
   return (
     <AnimatedG animatedProps={animatedProps}>
       <G transform={`translate(${x}, ${y}) scale(${scale})`}>
-        {/* Cloud composed of overlapping circles */}
         <Circle cx="0" cy="0" r="20" fill="#FFFFFF" opacity="0.95" />
         <Circle cx="18" cy="-5" r="20" fill="#FFFFFF" opacity="0.95" />
         <Circle cx="36" cy="0" r="20" fill="#FFFFFF" opacity="0.95" />
@@ -52,24 +86,40 @@ function Cloud({ x, y, scale, duration, delay }: CloudProps) {
 
 type CloudLayerProps = {
   count?: number;
+  windSpeed?: number;
+  windDirection?: number;
 };
 
-export default function CloudLayer({ count = 2 }: CloudLayerProps) {
+export default function CloudLayer({
+  count = 2,
+  windSpeed = 1,
+  windDirection = 0,
+}: CloudLayerProps) {
   const { width, height } = useWindowDimensions();
+
+  const direction = windDirection > 0 && windDirection < 180 ? -1 : 1;
 
   const clouds = useMemo(() => {
     const items: CloudProps[] = [];
     for (let i = 0; i < count; i++) {
+      const variation =
+        1 -
+        WindConfig.cloudSpeedVariation +
+        Math.random() * WindConfig.cloudSpeedVariation * 2;
       items.push({
         x: Math.random() * width * 0.6,
         y: Math.random() * height * 0.4,
         scale: 0.6 + Math.random() * 1.2,
-        duration: 6000 + Math.random() * 4000,
+        duration: 18000 + Math.random() * 12000,
         delay: Math.random() * 3000,
+        width,
+        direction,
+        windSpeed,
+        speed: variation,
       });
     }
     return items;
-  }, [count, width, height]);
+  }, [count, width, height, windSpeed, direction]);
 
   return (
     <View style={styles.container} pointerEvents="none">

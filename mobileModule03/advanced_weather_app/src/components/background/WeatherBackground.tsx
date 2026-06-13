@@ -3,8 +3,8 @@ import { View, StyleSheet } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { WeatherContext } from "@/contexts/WeatherContext";
 import { getIsNight } from "@/utils/isNight";
-import { mapCodeToScene } from "@/utils/weatherScene";
-import { SCENES } from "@/utils/weatherBackgroundConfig";
+import { mapCodeToScene, SCENES } from "@/utils/scenes";
+import { WindConfig } from "@/constants/theme";
 
 import SunLayer from "./layers/SunLayer";
 import MoonLayer from "./layers/MoonLayer";
@@ -22,6 +22,20 @@ export default function WeatherBackground() {
     return mapCodeToScene(weather.current.weather_code, isNight);
   }, [weather]);
 
+  const windSpeed = useMemo(() => {
+    if (!weather) return WindConfig.calm;
+    const speed = weather.current.wind_speed_10m;
+    if (speed > WindConfig.stormyThreshold) return WindConfig.stormy;
+    if (speed > WindConfig.strongThreshold) return WindConfig.strong;
+    if (speed > WindConfig.breezyThreshold) return WindConfig.breezy;
+    return WindConfig.calm;
+  }, [weather]);
+
+  const windDirection = useMemo(() => {
+    if (!weather) return 0;
+    return weather.current.wind_direction_10m;
+  }, [weather]);
+
   const scene = SCENES[sceneKey];
 
   return (
@@ -35,9 +49,9 @@ export default function WeatherBackground() {
 
       {scene.sun && <SunLayer />}
       {scene.moon && <MoonLayer />}
-      {!!scene.clouds && <CloudLayer count={scene.clouds} />}
-      {!!scene.rain && <RainLayer drops={scene.rain} />}
-      {!!scene.snow && <SnowLayer flakes={scene.snow} />}
+      {!!scene.clouds && <CloudLayer count={scene.clouds} windSpeed={windSpeed} windDirection={windDirection} />}
+      {!!scene.rain && <RainLayer drops={scene.rain} windSpeed={windSpeed} />}
+      {!!scene.snow && <SnowLayer flakes={scene.snow} windSpeed={windSpeed} />}
       {scene.stars && <StarsLayer />}
     </View>
   );
