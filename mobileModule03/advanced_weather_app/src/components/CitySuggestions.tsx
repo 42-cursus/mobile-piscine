@@ -1,5 +1,5 @@
-import { View, Pressable, Text, StyleSheet, Platform } from "react-native";
-import { GlassView } from "expo-glass-effect";
+import { Pressable, Text, StyleSheet } from "react-native";
+import GlassCard from "@/components/GlassCard";
 import {
   BorderRadius,
   colors,
@@ -36,20 +36,15 @@ export default function CitySuggestions({ suggestions, onSelect }: Props) {
     );
   });
 
-  // GlassView is iOS-only; fall back to a solid View elsewhere
-  if (Platform.OS === "ios") {
-    return (
-      <GlassView
-        style={styles.dropdown}
-        isInteractive
-        glassEffectStyle={"regular"}
-      >
-        {rows}
-      </GlassView>
-    );
-  }
-
-  return <View style={[styles.dropdown, styles.dropdownAndroid]}>{rows}</View>;
+  return (
+    <GlassCard
+      style={styles.dropdown}
+      isInteractive
+      glassEffectStyle="regular"
+    >
+      {rows}
+    </GlassCard>
+  );
 }
 
 const styles = StyleSheet.create({
@@ -62,8 +57,6 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     gap: Spacing.one,
     paddingVertical: Spacing.one,
-  },
-  dropdownAndroid: {
     backgroundColor: colors.backgroundLight,
   },
   row: {
