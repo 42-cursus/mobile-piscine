@@ -109,6 +109,7 @@ const styles = StyleSheet.create({
 
   locationCard: {
     borderRadius: BorderRadius.large,
+    overflow: "hidden",
     padding: Spacing.three,
     alignItems: "center",
   },
