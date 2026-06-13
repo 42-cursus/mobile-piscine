@@ -9,6 +9,7 @@ import WeatherSymbol from "@/components/WeatherSymbol";
 import LoadingShimmer from "@/components/LoadingShimmer";
 import ErrorMessage from "@/components/ErrorMessage";
 import { GlassView } from "expo-glass-effect";
+import WeatherBackground from "@/components/background/WeatherBackground";
 
 function formatHour(iso: string): string {
   // API returns local time like "2026-06-10T14:00" — extract directly
@@ -37,76 +38,87 @@ export default function TodayScreen() {
   );
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      {isLoading ? (
-        <View style={styles.emptyBlock}>
-          <LoadingShimmer />
-        </View>
-      ) : error ? (
-        <ErrorMessage message={error} />
-      ) : weather ? (
-        <>
-          {/* Location header */}
-          {location && (
-            <GlassView style={styles.locationCard}>
-              <Text style={styles.locationName}>{location.address.city}</Text>
-              <Text style={styles.detail}>
-                {location.address.region}, {location.address.country}
-              </Text>
-            </GlassView>
-          )}
-
-          {/* Hourly list */}
-          <View style={styles.listCard}>
-            <Text style={styles.listTitle}>Hourly forecast</Text>
-
-            {todayHours.length === 0 && (
-              <Text style={styles.emptyState}>
-                No more hourly data for today
-              </Text>
+    <View style={styles.wrapper}>
+      <WeatherBackground />
+      <ScrollView
+        style={styles.container}
+        contentContainerStyle={styles.content}
+      >
+        {isLoading ? (
+          <View style={styles.emptyBlock}>
+            <LoadingShimmer />
+          </View>
+        ) : error ? (
+          <ErrorMessage message={error} />
+        ) : weather ? (
+          <>
+            {/* Location header */}
+            {location && (
+              <GlassView style={styles.locationCard}>
+                <Text style={styles.locationName}>{location.address.city}</Text>
+                <Text style={styles.detail}>
+                  {location.address.region}, {location.address.country}
+                </Text>
+              </GlassView>
             )}
 
-            {todayHours.map((hour, index) => (
-              <View
-                key={hour.time}
-                style={[
-                  styles.hourRow,
-                  index === todayHours.length - 1 && styles.lastRow,
-                ]}
-              >
-                <Text style={styles.hourTime}>{formatHour(hour.time)}</Text>
-                <WeatherSymbol
-                  code={hour.weather_code}
-                  size={20}
-                  tintColor={colors.primary}
-                />
-                <Text style={styles.hourTemp}>
-                  {Math.round(hour.temperature_2m)}°
+            {/* Hourly list */}
+            <View style={styles.listCard}>
+              <Text style={styles.listTitle}>Hourly forecast</Text>
+
+              {todayHours.length === 0 && (
+                <Text style={styles.emptyState}>
+                  No more hourly data for today
                 </Text>
-                <Text style={styles.hourDesc} numberOfLines={1}>
-                  {weatherDecode(hour.weather_code)}
-                </Text>
-                <Text style={styles.hourWind}>{hour.wind_speed_10m} km/h</Text>
-                <WindArrow degrees={hour.wind_direction_10m} size={16} />
-              </View>
-            ))}
+              )}
+
+              {todayHours.map((hour, index) => (
+                <View
+                  key={hour.time}
+                  style={[
+                    styles.hourRow,
+                    index === todayHours.length - 1 && styles.lastRow,
+                  ]}
+                >
+                  <Text style={styles.hourTime}>{formatHour(hour.time)}</Text>
+                  <WeatherSymbol
+                    code={hour.weather_code}
+                    size={20}
+                    tintColor={colors.primary}
+                  />
+                  <Text style={styles.hourTemp}>
+                    {Math.round(hour.temperature_2m)}°
+                  </Text>
+                  <Text style={styles.hourDesc} numberOfLines={1}>
+                    {weatherDecode(hour.weather_code)}
+                  </Text>
+                  <Text style={styles.hourWind}>
+                    {hour.wind_speed_10m} km/h
+                  </Text>
+                  <WindArrow degrees={hour.wind_direction_10m} size={16} />
+                </View>
+              ))}
+            </View>
+          </>
+        ) : (
+          <View style={styles.emptyBlock}>
+            <Text style={styles.emptyState}>
+              Search for a city to see weather
+            </Text>
           </View>
-        </>
-      ) : (
-        <View style={styles.emptyBlock}>
-          <Text style={styles.emptyState}>
-            Search for a city to see weather
-          </Text>
-        </View>
-      )}
-    </ScrollView>
+        )}
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  wrapper: {
+    flex: 1,
+  },
+
   container: {
     flex: 1,
-    backgroundColor: colors.background,
   },
 
   content: {

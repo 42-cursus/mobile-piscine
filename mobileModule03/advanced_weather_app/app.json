@@ -5,7 +5,7 @@
     "version": "1.0.0",
     "icon": "./assets/images/icon.png",
     "scheme": "weatherapp",
-    "userInterfaceStyle": "dark",
+    "userInterfaceStyle": "light",
     "web": {
       "output": "static",
       "favicon": "./assets/images/favicon.png"

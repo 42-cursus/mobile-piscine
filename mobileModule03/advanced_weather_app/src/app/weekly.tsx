@@ -8,6 +8,7 @@ import WeatherSymbol from "@/components/WeatherSymbol";
 import LoadingShimmer from "@/components/LoadingShimmer";
 import ErrorMessage from "@/components/ErrorMessage";
 import { GlassView } from "expo-glass-effect";
+import WeatherBackground from "@/components/background/WeatherBackground";
 
 const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -29,6 +30,7 @@ export default function WeeklyScreen() {
 
   return (
     <View style={styles.container}>
+      <WeatherBackground />
       <View style={styles.content}>
         {isLoading ? (
           <View style={styles.emptyBlock}>
@@ -102,7 +104,6 @@ export default function WeeklyScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background,
   },
 
   content: {

@@ -9,6 +9,7 @@ import WeatherSymbol from "@/components/WeatherSymbol";
 import LoadingShimmer from "@/components/LoadingShimmer";
 import ErrorMessage from "@/components/ErrorMessage";
 import { GlassView } from "expo-glass-effect";
+import WeatherBackground from "@/components/background/WeatherBackground";
 
 function Separator() {
   return <Text style={styles.separator}>— — — — —</Text>;
@@ -79,6 +80,7 @@ export default function CurrentlyScreen() {
 
   return (
     <View style={styles.container}>
+      <WeatherBackground />
       {isLoading ? (
         <View style={styles.emptyBlock}>
           <LoadingShimmer />
@@ -110,7 +112,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: Spacing.three,
-    backgroundColor: colors.background,
     justifyContent: "center",
   },
 
