@@ -1,5 +1,6 @@
 import { useContext, useMemo } from "react";
 import { View, Text, StyleSheet, ScrollView } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BorderRadius, FontSizes, Spacing, colors } from "@/constants/theme";
 import { LocationContext } from "@/contexts/LocationContext";
 import { WeatherContext } from "@/contexts/WeatherContext";
@@ -28,6 +29,7 @@ function isToday(iso: string, currentTime: string): boolean {
 export default function TodayScreen() {
   const { location } = useContext(LocationContext);
   const { weather, isLoading, error } = useContext(WeatherContext);
+  const insets = useSafeAreaInsets();
 
   const todayHours = useMemo(
     () =>
@@ -41,7 +43,10 @@ export default function TodayScreen() {
     <ScreenWrapper>
       <ScrollView
         style={styles.container}
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[
+          styles.content,
+          { paddingBottom: insets.bottom },
+        ]}
       >
         {isLoading ? (
           <View style={styles.emptyBlock}>
