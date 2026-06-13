@@ -4,7 +4,8 @@ import { colors } from "@/constants/theme";
 const arrows = ["↑", "↗", "→", "↘", "↓", "↙", "←", "↖"];
 
 function arrowForDegrees(degrees: number): string {
-  return arrows[Math.round(degrees / 45) % 8];
+  const toDirection = (degrees + 180) % 360;
+  return arrows[Math.round(toDirection / 45) % 8];
 }
 
 interface Props {
@@ -15,7 +16,7 @@ interface Props {
 
 /**
  * Displays a directional arrow for wind bearing.
- * 0° → ↑, 90° → →, 180° → ↓, 270° → ←, etc.
+ * Points in the direction the wind is blowing TO.
  */
 export default function WindArrow({
   degrees,
