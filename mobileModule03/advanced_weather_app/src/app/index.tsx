@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { View, Text, StyleSheet, Platform } from "react-native";
+import { View, Text, StyleSheet } from "react-native";
 import { BorderRadius, FontSizes, Spacing, colors } from "@/constants/theme";
 import { LocationContext, LocationData } from "@/contexts/LocationContext";
 import { WeatherContext } from "@/contexts/WeatherContext";
@@ -8,8 +8,8 @@ import WindArrow from "@/components/WindArrow";
 import WeatherSymbol from "@/components/WeatherSymbol";
 import LoadingShimmer from "@/components/LoadingShimmer";
 import ErrorMessage from "@/components/ErrorMessage";
-import { GlassView } from "expo-glass-effect";
-import WeatherBackground from "@/components/background/WeatherBackground";
+import GlassCard from "@/components/GlassCard";
+import ScreenWrapper from "@/components/ScreenWrapper";
 
 function Separator() {
   return <Text style={styles.separator}>— — — — —</Text>;
@@ -79,32 +79,27 @@ export default function CurrentlyScreen() {
   const { weather, isLoading, error } = useContext(WeatherContext);
 
   return (
-    <View style={styles.container}>
-      <WeatherBackground />
-      {isLoading ? (
-        <View style={styles.emptyBlock}>
-          <LoadingShimmer />
-        </View>
-      ) : error ? (
-        <ErrorMessage message={error} />
-      ) : weather ? (
-        Platform.OS === "ios" ? (
-          <GlassView style={styles.glassCard}>
-            <WeatherCard weather={weather} location={location} />
-          </GlassView>
-        ) : (
-          <View style={styles.flatCard}>
-            <WeatherCard weather={weather} location={location} />
+    <ScreenWrapper>
+      <View style={styles.container}>
+        {isLoading ? (
+          <View style={styles.emptyBlock}>
+            <LoadingShimmer />
           </View>
-        )
-      ) : (
-        <View style={styles.emptyBlock}>
-          <Text style={styles.emptyState}>
-            Search for a city to see weather
-          </Text>
-        </View>
-      )}
-    </View>
+        ) : error ? (
+          <ErrorMessage message={error} />
+        ) : weather ? (
+          <GlassCard style={styles.glassCard}>
+            <WeatherCard weather={weather} location={location} />
+          </GlassCard>
+        ) : (
+          <View style={styles.emptyBlock}>
+            <Text style={styles.emptyState}>
+              Search for a city to see weather
+            </Text>
+          </View>
+        )}
+      </View>
+    </ScreenWrapper>
   );
 }
 
@@ -119,12 +114,6 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.xlarge,
     padding: Spacing.five,
     overflow: "hidden",
-  },
-
-  flatCard: {
-    borderRadius: BorderRadius.xlarge,
-    padding: Spacing.five,
-    backgroundColor: colors.backgroundLight,
   },
 
   cardContent: {

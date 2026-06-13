@@ -1,5 +1,5 @@
 import { useContext, useMemo } from "react";
-import { View, Text, StyleSheet, ScrollView, Platform } from "react-native";
+import { View, Text, StyleSheet, ScrollView } from "react-native";
 import { BorderRadius, FontSizes, Spacing, colors } from "@/constants/theme";
 import { LocationContext } from "@/contexts/LocationContext";
 import { WeatherContext } from "@/contexts/WeatherContext";
@@ -8,8 +8,8 @@ import WindArrow from "@/components/WindArrow";
 import WeatherSymbol from "@/components/WeatherSymbol";
 import LoadingShimmer from "@/components/LoadingShimmer";
 import ErrorMessage from "@/components/ErrorMessage";
-import { GlassView } from "expo-glass-effect";
-import WeatherBackground from "@/components/background/WeatherBackground";
+import GlassCard from "@/components/GlassCard";
+import ScreenWrapper from "@/components/ScreenWrapper";
 
 function formatHour(iso: string): string {
   // API returns local time like "2026-06-10T14:00" — extract directly
@@ -38,8 +38,7 @@ export default function TodayScreen() {
   );
 
   return (
-    <View style={styles.wrapper}>
-      <WeatherBackground />
+    <ScreenWrapper>
       <ScrollView
         style={styles.container}
         contentContainerStyle={styles.content}
@@ -54,16 +53,16 @@ export default function TodayScreen() {
           <>
             {/* Location header */}
             {location && (
-              <GlassView style={styles.locationCard}>
+              <GlassCard style={styles.locationCard}>
                 <Text style={styles.locationName}>{location.address.city}</Text>
                 <Text style={styles.detail}>
                   {location.address.region}, {location.address.country}
                 </Text>
-              </GlassView>
+              </GlassCard>
             )}
 
             {/* Hourly list */}
-            <View style={styles.listCard}>
+            <GlassCard style={styles.listCard}>
               <Text style={styles.listTitle}>Hourly forecast</Text>
 
               {todayHours.length === 0 && (
@@ -98,7 +97,7 @@ export default function TodayScreen() {
                   <WindArrow degrees={hour.wind_direction_10m} size={16} />
                 </View>
               ))}
-            </View>
+            </GlassCard>
           </>
         ) : (
           <View style={styles.emptyBlock}>
@@ -108,15 +107,11 @@ export default function TodayScreen() {
           </View>
         )}
       </ScrollView>
-    </View>
+    </ScreenWrapper>
   );
 }
 
 const styles = StyleSheet.create({
-  wrapper: {
-    flex: 1,
-  },
-
   container: {
     flex: 1,
   },
@@ -145,7 +140,6 @@ const styles = StyleSheet.create({
   },
 
   listCard: {
-    backgroundColor: Platform.OS === "ios" ? undefined : colors.backgroundLight,
     borderRadius: BorderRadius.large,
     overflow: "hidden",
     padding: Spacing.three,

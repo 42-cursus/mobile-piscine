@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { View, Text, StyleSheet, Platform } from "react-native";
+import { View, Text, StyleSheet } from "react-native";
 import { BorderRadius, FontSizes, Spacing, colors } from "@/constants/theme";
 import { LocationContext } from "@/contexts/LocationContext";
 import { WeatherContext } from "@/contexts/WeatherContext";
@@ -7,8 +7,8 @@ import { weatherDecode } from "@/services/weather";
 import WeatherSymbol from "@/components/WeatherSymbol";
 import LoadingShimmer from "@/components/LoadingShimmer";
 import ErrorMessage from "@/components/ErrorMessage";
-import { GlassView } from "expo-glass-effect";
-import WeatherBackground from "@/components/background/WeatherBackground";
+import GlassCard from "@/components/GlassCard";
+import ScreenWrapper from "@/components/ScreenWrapper";
 
 const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -29,8 +29,7 @@ export default function WeeklyScreen() {
   const { weather, isLoading, error } = useContext(WeatherContext);
 
   return (
-    <View style={styles.container}>
-      <WeatherBackground />
+    <ScreenWrapper>
       <View style={styles.content}>
         {isLoading ? (
           <View style={styles.emptyBlock}>
@@ -42,16 +41,16 @@ export default function WeeklyScreen() {
           <>
             {/* Location header */}
             {location && (
-              <GlassView style={styles.locationCard}>
+              <GlassCard style={styles.locationCard}>
                 <Text style={styles.locationName}>{location.address.city}</Text>
                 <Text style={styles.detail}>
                   {location.address.region}, {location.address.country}
                 </Text>
-              </GlassView>
+              </GlassCard>
             )}
 
             {/* Daily list */}
-            <View style={styles.listCard}>
+            <GlassCard style={styles.listCard}>
               <Text style={styles.listTitle}>7-day forecast</Text>
 
               {weather.daily.map((day, index) => {
@@ -87,7 +86,7 @@ export default function WeeklyScreen() {
                   </View>
                 );
               })}
-            </View>
+            </GlassCard>
           </>
         ) : (
           <View style={styles.emptyBlock}>
@@ -97,15 +96,11 @@ export default function WeeklyScreen() {
           </View>
         )}
       </View>
-    </View>
+    </ScreenWrapper>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-
   content: {
     flex: 1,
     padding: Spacing.three,
@@ -130,7 +125,6 @@ const styles = StyleSheet.create({
   },
 
   listCard: {
-    backgroundColor: Platform.OS === "ios" ? undefined : colors.backgroundLight,
     borderRadius: BorderRadius.large,
     overflow: "hidden",
     padding: Spacing.three,
