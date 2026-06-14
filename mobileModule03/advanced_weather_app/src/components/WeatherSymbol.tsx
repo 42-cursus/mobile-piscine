@@ -1,7 +1,12 @@
 import { SymbolView } from "expo-symbols";
 import { colors } from "@/constants/theme";
 
-const weatherIcons: Record<number, { ios: string; android: string }> = {
+type WeatherIconEntry = {
+  ios: string;
+  android: string;
+};
+
+const weatherIcons: Record<number, WeatherIconEntry> = {
   0: { ios: "sun.max", android: "sunny" },
   1: { ios: "cloud.sun", android: "partly_cloudy_day" },
   2: { ios: "cloud.sun", android: "partly_cloudy_day" },
@@ -32,26 +37,59 @@ const weatherIcons: Record<number, { ios: string; android: string }> = {
   99: { ios: "cloud.bolt.rain", android: "thunderstorm" },
 };
 
+const SUNNY_CODES = new Set([0, 1, 2]);
+const CLOUDY_CODES = new Set([3, 45, 48]);
+const RAIN_CODES = new Set([
+  51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82,
+]);
+const SNOW_CODES = new Set([71, 73, 75, 77, 85, 86]);
+const STORM_CODES = new Set([95, 96, 99]);
+
 function weatherIconName(code: number) {
-  return weatherIcons[code] ?? { ios: "cloud", android: "cloud" };
+  return (
+    weatherIcons[code] ?? {
+      ios: "cloud",
+      android: "cloud",
+    }
+  );
+}
+
+function getWeatherSymbolColor(code: number, isNight = false) {
+  if (isNight) return colors.weatherNight;
+  if (SUNNY_CODES.has(code)) return colors.weatherSun;
+  if (STORM_CODES.has(code)) return colors.weatherStorm;
+  if (SNOW_CODES.has(code)) return colors.weatherSnow;
+  if (RAIN_CODES.has(code)) return colors.weatherRain;
+  if (CLOUDY_CODES.has(code)) return colors.weatherCloud;
+  return colors.weatherCloud;
 }
 
 interface Props {
   code: number;
   size?: number;
   tintColor?: string;
+  isNight?: boolean;
 }
 
 export default function WeatherSymbol({
   code,
   size = 35,
-  tintColor = colors.text,
+  tintColor,
+  isNight = false,
 }: Props) {
-  const name = weatherIconName(code);
+  const icon = weatherIconName(code);
+  const resolvedTint = tintColor ?? getWeatherSymbolColor(code, isNight);
+
   return (
     <SymbolView
-      name={{ ios: name.ios, android: name.android, web: name.android } as any}
-      tintColor={tintColor}
+      name={
+        {
+          ios: icon.ios,
+          android: icon.android,
+          web: icon.android,
+        } as any
+      }
+      tintColor={resolvedTint}
       size={size}
     />
   );
