@@ -31,7 +31,7 @@ function WeatherCard({
 
       {/* Icon + description inline */}
       <View style={styles.iconRow}>
-        <WeatherSymbol code={weather.current.weather_code} size={28} />
+        <WeatherSymbol code={weather.current.weather_code} size={28} isNight />
         <Text style={styles.description}>
           {weatherDecode(weather.current.weather_code)}
         </Text>
