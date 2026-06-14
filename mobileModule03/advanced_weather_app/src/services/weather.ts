@@ -16,7 +16,7 @@ interface DailyWeather {
   temperature_2m_min: number;
 }
 
-interface HourlyWeather {
+export interface HourlyWeather {
   time: string;
   temperature_2m: number;
   wind_speed_10m: number;
