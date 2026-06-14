@@ -113,7 +113,7 @@ export default function WeatherSymbol({
     <SymbolView
       name={
         {
-          ios: icon.ios,
+          ios: isNight ? icon.ios + ".fill" : icon.ios,
           android: icon.android,
           web: icon.android,
         } as any
