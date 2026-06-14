@@ -24,10 +24,13 @@ export default function WeatherBackground() {
 
   const windSpeed = useMemo(() => {
     if (!weather) return WindConfig.calm;
+
     const speed = weather.current.wind_speed_10m;
+
     if (speed > WindConfig.stormyThreshold) return WindConfig.stormy;
     if (speed > WindConfig.strongThreshold) return WindConfig.strong;
     if (speed > WindConfig.breezyThreshold) return WindConfig.breezy;
+
     return WindConfig.calm;
   }, [weather]);
 
@@ -49,7 +52,13 @@ export default function WeatherBackground() {
 
       {scene.sun && <SunLayer />}
       {scene.moon && <MoonLayer />}
-      {!!scene.clouds && <CloudLayer count={scene.clouds} windSpeed={windSpeed} windDirection={windDirection} />}
+      {!!scene.clouds && (
+        <CloudLayer
+          count={scene.clouds}
+          windSpeed={windSpeed}
+          windDirection={windDirection}
+        />
+      )}
       {!!scene.rain && <RainLayer drops={scene.rain} windSpeed={windSpeed} />}
       {!!scene.snow && <SnowLayer flakes={scene.snow} windSpeed={windSpeed} />}
       {scene.stars && <StarsLayer />}
