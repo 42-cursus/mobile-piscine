@@ -6,6 +6,7 @@ interface CurrentWeather {
   wind_speed_10m: number;
   wind_direction_10m: number;
   weather_code: number;
+  is_day: number;
 }
 
 interface DailyWeather {
@@ -21,6 +22,7 @@ interface HourlyWeather {
   wind_speed_10m: number;
   wind_direction_10m: number;
   weather_code: number;
+  is_day: number;
 }
 
 export interface WeatherData {
@@ -41,8 +43,9 @@ export async function fetchWeather(
     latitude: String(lat),
     longitude: String(lng),
     current:
-      "temperature_2m,apparent_temperature,wind_speed_10m,wind_direction_10m,weather_code",
-    hourly: "temperature_2m,wind_speed_10m,wind_direction_10m,weather_code",
+      "temperature_2m,apparent_temperature,wind_speed_10m,wind_direction_10m,weather_code,is_day",
+    hourly:
+      "temperature_2m,wind_speed_10m,wind_direction_10m,weather_code,is_day",
     daily: "weather_code,temperature_2m_max,temperature_2m_min",
     timezone: "auto",
   });
@@ -68,6 +71,7 @@ export async function fetchWeather(
         wind_speed_10m: raw.current.wind_speed_10m,
         wind_direction_10m: raw.current.wind_direction_10m,
         weather_code: raw.current.weather_code,
+        is_day: raw.current.is_day,
       },
       hourly: raw.hourly.time.map(
         (t: string, i: number): HourlyWeather => ({
@@ -76,6 +80,7 @@ export async function fetchWeather(
           wind_speed_10m: raw.hourly.wind_speed_10m[i],
           wind_direction_10m: raw.hourly.wind_direction_10m[i],
           weather_code: raw.hourly.weather_code[i],
+          is_day: raw.hourly.is_day[i],
         }),
       ),
       daily: raw.daily.time.map(

@@ -7,7 +7,11 @@ export type SceneKey =
   | "fog"
   | "wind"
   | "nightClear"
-  | "nightCloudy";
+  | "nightCloudy"
+  | "nightRain"
+  | "nightStorm"
+  | "nightSnow"
+  | "nightFog";
 
 export type SceneConfig = {
   gradient: [string, string, ...string[]];
@@ -65,6 +69,28 @@ export const SCENES: Record<SceneKey, SceneConfig> = {
     moon: true,
     clouds: 2,
   },
+  nightRain: {
+    gradient: ["#0F1B33", "#1D2E4F", "#31476B"],
+    moon: true,
+    clouds: 3,
+    rain: 40,
+  },
+  nightStorm: {
+    gradient: ["#0B1222", "#1A2438", "#2A3550"],
+    clouds: 4,
+    rain: 55,
+  },
+  nightSnow: {
+    gradient: ["#13233D", "#2A4468", "#4F6D96"],
+    moon: true,
+    clouds: 2,
+    snow: 36,
+  },
+  nightFog: {
+    gradient: ["#1A2433", "#2F3B4A", "#4A5865"],
+    clouds: 1,
+    moon: true,
+  },
 };
 
 /**
@@ -72,21 +98,33 @@ export const SCENES: Record<SceneKey, SceneConfig> = {
  * Thunderstorm → storm, Snow → snow, Rain → rain, etc.
  */
 export function mapCodeToScene(code: number, isNight: boolean): SceneKey {
-  if (code >= 95 && code <= 99) return "storm";
+  if (code >= 95 && code <= 99) {
+    return isNight ? "nightStorm" : "storm";
+  }
 
-  if (code >= 71 && code <= 77) return "snow";
-  if (code === 85 || code === 86) return "snow";
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) {
+    return isNight ? "nightSnow" : "snow";
+  }
 
-  if (code >= 51 && code <= 67) return "rain";
-  if (code >= 80 && code <= 82) return "rain";
+  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) {
+    return isNight ? "nightRain" : "rain";
+  }
 
-  if (code === 45 || code === 48) return "fog";
+  if (code === 45 || code === 48) {
+    return isNight ? "nightFog" : "fog";
+  }
 
-  if (code === 2 || code === 3) return "cloudy";
+  if (code === 2 || code === 3) {
+    return isNight ? "nightCloudy" : "cloudy";
+  }
 
-  if (code === 1) return isNight ? "nightCloudy" : "clear";
+  if (code === 1) {
+    return isNight ? "nightCloudy" : "clear";
+  }
 
-  if (code === 0) return isNight ? "nightClear" : "clear";
+  if (code === 0) {
+    return isNight ? "nightClear" : "clear";
+  }
 
-  return isNight ? "nightClear" : "clear";
+  return isNight ? "nightCloudy" : "clear";
 }

@@ -2,7 +2,6 @@ import React, { useContext, useMemo } from "react";
 import { View, StyleSheet } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { WeatherContext } from "@/contexts/WeatherContext";
-import { getIsNight } from "@/utils/isNight";
 import { mapCodeToScene, SCENES } from "@/utils/scenes";
 import { WindConfig } from "@/constants/theme";
 
@@ -18,7 +17,8 @@ export default function WeatherBackground() {
 
   const sceneKey = useMemo(() => {
     if (!weather) return "clear";
-    const isNight = getIsNight(weather.current.time);
+
+    const isNight = !weather.current.is_day;
     return mapCodeToScene(weather.current.weather_code, isNight);
   }, [weather]);
 
