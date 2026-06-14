@@ -69,11 +69,7 @@ export default function WeeklyScreen() {
                         {dayNum} {month}
                       </Text>
                     </View>
-                    <WeatherSymbol
-                      code={day.weather_code}
-                      size={20}
-                      tintColor={colors.primary}
-                    />
+                    <WeatherSymbol code={day.weather_code} size={20} />
                     <Text style={styles.dayDesc} numberOfLines={1}>
                       {weatherDecode(day.weather_code)}
                     </Text>
