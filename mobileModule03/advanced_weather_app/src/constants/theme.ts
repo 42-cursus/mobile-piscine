@@ -10,13 +10,12 @@ export const colors = {
   text: "#3b3b3b",
   textMuted: "#585858",
 
-  weatherSun: "#F6C453",
-  weatherCloud: "#9AA3AF",
-  weatherRain: "#5B8DEF",
-  weatherSnow: "#7CC7E8",
-  weatherStorm: "#7B6CF6",
-
-  weatherNight: "#A78BFA",
+  weatherSun: "#f9c343",
+  weatherCloud: "#cfcbc4",
+  weatherRain: "#92cbff",
+  weatherSnow: "#cccccc",
+  weatherStorm: "#ffa0a8",
+  weatherNight: "#f0adff",
 } as const;
 
 export const Spacing = {
