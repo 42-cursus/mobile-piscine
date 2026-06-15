@@ -35,6 +35,7 @@ export default function TodayScreen() {
         contentContainerStyle={[
           styles.content,
           { paddingBottom: insets.bottom },
+          { padding: Math.max(Spacing.three, insets.left) },
         ]}
       >
         {isLoading ? (
