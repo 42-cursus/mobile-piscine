@@ -59,7 +59,7 @@ export default function HourlyChart({ data }: Props) {
             const ty = tempY(hour.temperature_2m);
 
             const hourLabel = hour.time.split("T")[1]?.slice(0, 2) ?? "--";
-            const isNight = hour.is_day === 0;
+            const isNight = !hour.is_day;
 
             const tempTop = ty;
             const iconTop = tempTop - ICON_SIZE - ICON_TO_TEMP_GAP;

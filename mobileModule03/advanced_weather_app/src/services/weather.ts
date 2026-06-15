@@ -6,7 +6,7 @@ interface CurrentWeather {
   wind_speed_10m: number;
   wind_direction_10m: number;
   weather_code: number;
-  is_day: number;
+  is_day: boolean;
 }
 
 interface DailyWeather {
@@ -22,7 +22,7 @@ export interface HourlyWeather {
   wind_speed_10m: number;
   wind_direction_10m: number;
   weather_code: number;
-  is_day: number;
+  is_day: boolean;
 }
 
 export interface WeatherData {
