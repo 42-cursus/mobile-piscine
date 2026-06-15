@@ -114,7 +114,7 @@ export default function HourlyChart({ data }: Props) {
                     color={colors.textMuted}
                   />
                   <Text style={styles.windText}>
-                    {Math.round(hour.wind_speed_10m)}
+                    {Math.round(hour.wind_speed_10m)} km/h
                   </Text>
                 </View>
               </View>
