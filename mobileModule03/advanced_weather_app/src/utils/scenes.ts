@@ -36,14 +36,14 @@ export const SCENES: Record<SceneKey, SceneConfig> = {
     clouds: 8,
   },
   rain: {
-    gradient: ["#4D88C7", "#7DA8D6", "#C5D7EA"],
+    gradient: ["#788fa7", "#7d95ae", "#C5D7EA"],
     clouds: 3,
-    rain: 40,
+    rain: 20,
   },
   storm: {
     gradient: ["#27374A", "#42576E", "#6C7E92"],
     clouds: 4,
-    rain: 55,
+    rain: 40,
   },
   snow: {
     gradient: ["#86BEE8", "#CFEFFF", "#F8FDFF"],
