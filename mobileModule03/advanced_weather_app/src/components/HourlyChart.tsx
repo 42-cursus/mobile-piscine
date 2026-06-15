@@ -160,7 +160,6 @@ const styles = StyleSheet.create({
   windWrap: {
     position: "absolute",
     bottom: WIND_BOTTOM,
-    flexDirection: "row",
     alignItems: "center",
     gap: 4,
   },
