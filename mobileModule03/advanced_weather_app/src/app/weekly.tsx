@@ -35,7 +35,6 @@ export default function WeeklyScreen() {
   return (
     <ScreenWrapper>
       <ScrollView
-        style={styles.content}
         contentContainerStyle={[
           styles.content,
           { paddingBottom: insets.bottom },
