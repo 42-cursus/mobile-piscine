@@ -1,7 +1,7 @@
 import { Platform, ViewProps } from "react-native";
 import { GlassView } from "expo-glass-effect";
 import { BlurView } from "expo-blur";
-import { useBlurTarget } from "./ScreenWrapper";
+import { useBlurTarget } from "@/contexts/BlurTargetContext";
 
 interface GlassCardProps extends ViewProps {
   isInteractive?: boolean;

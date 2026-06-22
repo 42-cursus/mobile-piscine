@@ -1,24 +1,23 @@
 import { createContext, useContext, useRef } from "react";
 import { View, StyleSheet, Platform } from "react-native";
 import { BlurTargetView } from "expo-blur";
+import { useIsFocused } from "@react-navigation/native";
 import WeatherBackground from "@/components/background/WeatherBackground";
-
-const BlurTargetContext = createContext<React.RefObject<View | null> | undefined>(
-  undefined,
-);
-
-export function useBlurTarget() {
-  return useContext(BlurTargetContext);
-}
+import { BlurTargetContext } from "@/contexts/BlurTargetContext";
 
 interface Props {
   children: React.ReactNode;
 }
 
+export function useBlurTarget() {
+  return useContext(BlurTargetContext);
+}
+
 export default function ScreenWrapper({ children }: Props) {
+  const isFocused = useIsFocused();
   const targetRef = useRef<View | null>(null);
 
-  const bg = <WeatherBackground />;
+  const bg = <WeatherBackground active={isFocused} />;
 
   return (
     <View style={styles.container}>

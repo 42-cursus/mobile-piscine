@@ -12,7 +12,7 @@ import RainLayer from "./layers/RainLayer";
 import SnowLayer from "./layers/SnowLayer";
 import StarsLayer from "./layers/StarsLayer";
 
-export default function WeatherBackground() {
+export default function WeatherBackground({ active = true }: { active?: boolean }) {
   const { weather } = useContext(WeatherContext);
 
   const sceneKey = useMemo(() => {
@@ -50,18 +50,22 @@ export default function WeatherBackground() {
         style={StyleSheet.absoluteFill}
       />
 
-      {scene.sun && <SunLayer />}
-      {scene.moon && <MoonLayer />}
-      {!!scene.clouds && (
+      {active && scene.sun && <SunLayer />}
+      {active && scene.moon && <MoonLayer />}
+      {active && !!scene.clouds && (
         <CloudLayer
           count={scene.clouds}
           windSpeed={windSpeed}
           windDirection={windDirection}
         />
       )}
-      {!!scene.rain && <RainLayer drops={scene.rain} windSpeed={windSpeed} />}
-      {!!scene.snow && <SnowLayer flakes={scene.snow} windSpeed={windSpeed} />}
-      {scene.stars && <StarsLayer />}
+      {active && !!scene.rain && (
+        <RainLayer drops={scene.rain} windSpeed={windSpeed} />
+      )}
+      {active && !!scene.snow && (
+        <SnowLayer flakes={scene.snow} windSpeed={windSpeed} />
+      )}
+      {active && scene.stars && <StarsLayer />}
     </View>
   );
 }
