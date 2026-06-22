@@ -9,6 +9,9 @@ import LoadingShimmer from "@/components/LoadingShimmer";
 import ErrorMessage from "@/components/ErrorMessage";
 import GlassCard from "@/components/GlassCard";
 import ScreenWrapper from "@/components/ScreenWrapper";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import WeeklyChart from "@/components/WeeklyChart";
+import { ScrollView } from "react-native";
 
 const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -27,10 +30,18 @@ function formatDate(iso: string): {
 export default function WeeklyScreen() {
   const { location } = useContext(LocationContext);
   const { weather, isLoading, error } = useContext(WeatherContext);
+  const insets = useSafeAreaInsets();
 
   return (
     <ScreenWrapper>
-      <View style={styles.content}>
+      <ScrollView
+        style={styles.content}
+        contentContainerStyle={[
+          styles.content,
+          { paddingBottom: insets.bottom },
+          { padding: Math.max(Spacing.three, insets.left) },
+        ]}
+      >
         {isLoading ? (
           <View style={styles.emptyBlock}>
             <LoadingShimmer />
@@ -48,6 +59,12 @@ export default function WeeklyScreen() {
                 </Text>
               </GlassCard>
             )}
+
+            {/* Weekly chart */}
+            <GlassCard style={styles.chartCard}>
+              <Text style={styles.listTitle}>Weekly range</Text>
+              <WeeklyChart data={weather.daily} />
+            </GlassCard>
 
             {/* Daily list */}
             <GlassCard style={styles.listCard}>
@@ -91,15 +108,13 @@ export default function WeeklyScreen() {
             </Text>
           </View>
         )}
-      </View>
+      </ScrollView>
     </ScreenWrapper>
   );
 }
 
 const styles = StyleSheet.create({
   content: {
-    flex: 1,
-    padding: Spacing.three,
     gap: Spacing.four,
   },
 
@@ -119,6 +134,13 @@ const styles = StyleSheet.create({
   detail: {
     fontSize: FontSizes.small,
     color: colors.textMuted,
+  },
+
+  chartCard: {
+    borderRadius: BorderRadius.large,
+    overflow: "hidden",
+    padding: Spacing.three,
+    paddingBottom: Spacing.two,
   },
 
   listCard: {

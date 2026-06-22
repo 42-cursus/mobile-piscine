@@ -9,7 +9,7 @@ interface CurrentWeather {
   is_day: boolean;
 }
 
-interface DailyWeather {
+export interface DailyWeather {
   date: string;
   weather_code: number;
   temperature_2m_max: number;

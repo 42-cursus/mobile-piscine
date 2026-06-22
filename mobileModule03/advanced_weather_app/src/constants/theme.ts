@@ -3,12 +3,10 @@ export const colors = {
   backgroundLight: "#f5f5f5",
   backgroundDark: "#e8e8e8",
   border: "#d0d0d080",
-
-  primary: "#ff8c61",
-
-  function: "#d0d0d0",
   text: "#3b3b3b",
   textMuted: "#585858",
+
+  primary: "#ff8c61",
 
   weatherSun: "#f9c343",
   weatherCloud: "#cfcbc4",
