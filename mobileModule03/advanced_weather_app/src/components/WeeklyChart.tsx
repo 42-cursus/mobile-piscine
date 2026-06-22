@@ -38,21 +38,21 @@ const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
  *
  * Edge case: fewer than 2 points returns empty string (no path to draw).
  *
- * The tension factor (0.3) controls how tightly the curve bends — lower = looser,
- * higher = tighter. 0.3 produces a smooth natural-looking temperature curve.
+ * The tension factor (0.25) controls how tightly the curve bends — lower = looser,
+ * higher = tighter. 0.25 produces a smooth natural-looking temperature curve.
  */
-function toPath(pts: { x: number; y: number }[]): string {
-  if (pts.length < 2) return "";
-  let d = `M ${pts[0].x} ${pts[0].y}`;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[Math.max(0, i - 1)];
-    const p1 = pts[i];
-    const p2 = pts[i + 1];
-    const p3 = pts[Math.min(pts.length - 1, i + 2)];
-    const s = 0.3;
-    d += ` C ${p1.x + (p2.x - p0.x) * s} ${p1.y + (p2.y - p0.y) * s}, ${p2.x - (p3.x - p1.x) * s} ${p2.y - (p3.y - p1.y) * s}, ${p2.x} ${p2.y}`;
+function toPath(points: { x: number; y: number }[]): string {
+  if (points.length < 2) return "";
+  let pathData = `M ${points[0].x} ${points[0].y}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const previousPoint = points[Math.max(0, i - 1)];
+    const currentPoint = points[i];
+    const nextPoint = points[i + 1];
+    const pointAfterNext = points[Math.min(points.length - 1, i + 2)];
+    const tension = 0.25;
+    pathData += ` C ${currentPoint.x + (nextPoint.x - previousPoint.x) * tension} ${currentPoint.y + (nextPoint.y - previousPoint.y) * tension}, ${nextPoint.x - (pointAfterNext.x - currentPoint.x) * tension} ${nextPoint.y - (pointAfterNext.y - currentPoint.y) * tension}, ${nextPoint.x} ${nextPoint.y}`;
   }
-  return d;
+  return pathData;
 }
 
 /**
@@ -77,12 +77,12 @@ function toBand(
   lows: { x: number; y: number }[],
 ): string {
   if (highs.length < 2) return "";
-  const fwd = toPath(highs);
-  const rev = [...lows]
+  const forward = toPath(highs);
+  const reversed = [...lows]
     .reverse()
-    .map((p) => `${p.x} ${p.y}`)
+    .map((point) => `${point.x} ${point.y}`)
     .join(" L ");
-  return `${fwd} L ${rev} Z`;
+  return `${forward} L ${reversed} Z`;
 }
 
 /**
@@ -92,8 +92,9 @@ function toBand(
  * **Coordinate system:**
  * The chart has three nested spaces:
  * - Container: measured via `onLayout` so it works in portrait AND landscape
- * - SVG canvas: full container width, height capped by both width and screen height
- * - Plot area: inner rectangle after subtracting padding (left for Y-labels, top/bottom margins)
+ * - SVG canvas: `containerWidth` × `svgHeight`
+ * - Drawing area: inner rectangle after subtracting padding (left for Y-labels,
+ *   top/bottom margins) — `drawingAreaWidth` × `drawingAreaHeight`
  *
  * **Layout constants derived from theme:**
  * - `paddingLeft` (Spacing.five = 32px) — room for Y-axis ° labels
@@ -103,13 +104,14 @@ function toBand(
  *
  * **Y-axis mapping:**
  * SVG's origin is top-left, so higher temperatures produce smaller Y values.
- * `y = paddingTop + ((maxTemp - temp) / tempRange) * plotHeight`
- * Starting from `paddingTop`, each degree maps to `plotHeight / tempRange` pixels,
- * and hotter = higher (smaller numeric Y).
+ * `y = paddingTop + ((maxTemp - temp) / tempSpan) * drawingAreaHeight`
+ * Starting from `paddingTop`, each degree maps to `drawingAreaHeight / tempSpan` pixels,
+ * hotter = higher up (smaller numeric Y).
  *
  * **X-axis mapping:**
- * Days are evenly spaced across the plot width.
- * `x = paddingLeft + xStep * i` where `xStep = plotWidth / (days.length - 1)`
+ * Days are evenly spaced across the drawing area.
+ * `x = paddingLeft + columnSpacing * index`
+ * where `columnSpacing = drawingAreaWidth / (days.length - 1)`
  *
  * @param data - Array of `DailyWeather` objects (expects 7 days)
  */
@@ -123,54 +125,78 @@ export default function WeeklyChart({ data }: Props) {
   const paddingRight = Spacing.three;
   const paddingBottom = Spacing.five;
   const paddingLeft = Spacing.five;
-  const chartHeight = containerWidth
+  const svgHeight = containerWidth
     ? Math.round(Math.min(containerWidth * 0.55, screenHeight * 0.35))
     : 0;
 
-  const plotWidth = containerWidth
+  const drawingAreaWidth = containerWidth
     ? containerWidth - paddingLeft - paddingRight
     : 0;
 
-  const { highs, lows, gridRows } = useMemo(() => {
-    if (!data.length) return { highs: [], lows: [], gridRows: [] };
-    const all = data.flatMap((d) => [
-      d.temperature_2m_max,
-      d.temperature_2m_min,
+  const {
+    maxTemperaturePoints: highs,
+    minTemperaturePoints: lows,
+    gridLines,
+  } = useMemo(() => {
+    if (!data.length)
+      return {
+        maxTemperaturePoints: [],
+        minTemperaturePoints: [],
+        gridLines: [],
+      };
+    const allTemperatures = data.flatMap((daily) => [
+      daily.temperature_2m_max,
+      daily.temperature_2m_min,
     ]);
-    const minTemp = Math.min(...all);
-    const maxTemp = Math.max(...all);
-    const tempRange = Math.max(maxTemp - minTemp, 1);
-    const xStep = data.length > 1 ? plotWidth / (data.length - 1) : 0;
-    const plotHeight = chartHeight - paddingTop - paddingBottom;
+    const minTemp = Math.min(...allTemperatures);
+    const maxTemp = Math.max(...allTemperatures);
+    const tempSpan = Math.max(maxTemp - minTemp, 1);
+    const columnSpacing =
+      data.length > 1 ? drawingAreaWidth / (data.length - 1) : 0;
+    const drawingAreaHeight = svgHeight - paddingTop - paddingBottom;
 
-    const highPoints = data.map((d, i) => ({
-      x: paddingLeft + xStep * i,
+    const maxTemperatureCoordinates = data.map((daily, index) => ({
+      x: paddingLeft + columnSpacing * index,
       y:
         paddingTop +
-        ((maxTemp - d.temperature_2m_max) / tempRange) * plotHeight,
+        ((maxTemp - daily.temperature_2m_max) / tempSpan) * drawingAreaHeight,
     }));
-    const lowPoints = data.map((d, i) => ({
-      x: paddingLeft + xStep * i,
+    const minTemperatureCoordinates = data.map((daily, index) => ({
+      x: paddingLeft + columnSpacing * index,
       y:
         paddingTop +
-        ((maxTemp - d.temperature_2m_min) / tempRange) * plotHeight,
+        ((maxTemp - daily.temperature_2m_min) / tempSpan) * drawingAreaHeight,
     }));
 
-    const gridSections = 4;
-    const rows = Array.from({ length: gridSections + 1 }, (_, i) => ({
-      y: paddingTop + (plotHeight / gridSections) * i,
-      label: `${Math.round(maxTemp - ((maxTemp - minTemp) / gridSections) * i)}°`,
-    }));
+    const numberOfGridSections = 4;
+    const gridData = Array.from(
+      { length: numberOfGridSections + 1 },
+      (_, index) => ({
+        y: paddingTop + (drawingAreaHeight / numberOfGridSections) * index,
+        label: `${Math.round(maxTemp - ((maxTemp - minTemp) / numberOfGridSections) * index)}°`,
+      }),
+    );
 
-    return { highs: highPoints, lows: lowPoints, gridRows: rows };
-  }, [data, plotWidth, paddingLeft, paddingTop, chartHeight, paddingBottom]);
+    return {
+      maxTemperaturePoints: maxTemperatureCoordinates,
+      minTemperaturePoints: minTemperatureCoordinates,
+      gridLines: gridData,
+    };
+  }, [
+    data,
+    drawingAreaWidth,
+    paddingLeft,
+    paddingTop,
+    svgHeight,
+    paddingBottom,
+  ]);
 
   if (!data.length) return null;
 
   return (
     <View style={styles.wrapper} onLayout={onLayout}>
       {containerWidth > 0 && (
-        <Svg width={containerWidth} height={chartHeight}>
+        <Svg width={containerWidth} height={svgHeight}>
           <Defs>
             <LinearGradient id="bandGrad" x1="0" y1="0" x2="0" y2="1">
               <Stop offset="0" stopColor={HIGH} stopOpacity={0.1} />
@@ -178,24 +204,24 @@ export default function WeeklyChart({ data }: Props) {
             </LinearGradient>
           </Defs>
 
-          {gridRows.map((r, i) => (
-            <G key={i}>
+          {gridLines.map((gridLine, index) => (
+            <G key={index}>
               <Line
                 x1={paddingLeft}
-                y1={r.y}
-                x2={paddingLeft + plotWidth}
-                y2={r.y}
-                stroke="#d0d0d030"
+                y1={gridLine.y}
+                x2={paddingLeft + drawingAreaWidth}
+                y2={gridLine.y}
+                stroke={colors.border}
                 strokeWidth={1}
               />
               <SvgText
                 x={paddingLeft - 6}
-                y={r.y + 4}
+                y={gridLine.y + 4}
                 fontSize={12}
-                fill="#8E8E93"
+                fill={colors.text}
                 textAnchor="end"
               >
-                {r.label}
+                {gridLine.label}
               </SvgText>
             </G>
           ))}
@@ -204,19 +230,20 @@ export default function WeeklyChart({ data }: Props) {
           <Path d={toPath(highs)} fill="none" stroke={HIGH} strokeWidth={2} />
           <Path d={toPath(lows)} fill="none" stroke={LOW} strokeWidth={2} />
 
-          {data.map((d, i) => (
+          {data.map((daily, index) => (
             <SvgText
-              key={d.date}
+              key={daily.date}
               x={
                 paddingLeft +
-                (data.length > 1 ? plotWidth / (data.length - 1) : 0) * i
+                (data.length > 1 ? drawingAreaWidth / (data.length - 1) : 0) *
+                  index
               }
-              y={chartHeight - 4}
+              y={svgHeight - 4}
               fontSize={12}
-              fill="#8E8E93"
+              fill={colors.textMuted}
               textAnchor="middle"
             >
-              {DAYS[new Date(d.date + "T00:00:00").getDay()]}
+              {DAYS[new Date(daily.date + "T00:00:00").getDay()]}
             </SvgText>
           ))}
         </Svg>
