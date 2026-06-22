@@ -26,6 +26,21 @@ const LOW = colors.weatherRain;
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
+/**
+ * Converts an array of points into an SVG path string with smooth cubic bezier curves.
+ *
+ * Uses Catmull-Rom to cubic Bezier conversion. For each segment between two points,
+ * control points are computed from the neighbouring points' slopes, creating a curve
+ * that passes through every point (no sharp corners).
+ *
+ * @param pts - Array of `{x, y}` coordinates (require at least 2 points)
+ * @returns SVG path `d` attribute string like `"M x0 y0 C cx1 cy1 cx2 cy2 x1 y1 ..."`
+ *
+ * Edge case: fewer than 2 points returns empty string (no path to draw).
+ *
+ * The tension factor (0.3) controls how tightly the curve bends — lower = looser,
+ * higher = tighter. 0.3 produces a smooth natural-looking temperature curve.
+ */
 function toPath(pts: { x: number; y: number }[]): string {
   if (pts.length < 2) return "";
   let d = `M ${pts[0].x} ${pts[0].y}`;
@@ -40,6 +55,23 @@ function toPath(pts: { x: number; y: number }[]): string {
   return d;
 }
 
+/**
+ * Creates a closed SVG polygon path representing the filled band between the high
+ * and low temperature curves.
+ *
+ * Traces the high curve forward, then the low curve in reverse, and closes with `Z`.
+ * This produces a single continuous shape that fills the area between the two lines.
+ * The gradient fill (`fill="url(#bandGrad)"`) fades from orange (top/high) to blue
+ * (bottom/low), making the daily temperature range visually scannable.
+ *
+ * @param highs - Array of `{x, y}` coordinates for max temperature line
+ * @param lows - Array of `{x, y}` coordinates for min temperature line
+ * @returns SVG path `d` string or empty string if fewer than 2 points
+ *
+ * Edge case: if highs/lows have fewer than 2 points, returns empty string (no band).
+ * Works regardless of which curve is above the other — the gradient naturally handles
+ * any crossing.
+ */
 function toBand(
   highs: { x: number; y: number }[],
   lows: { x: number; y: number }[],
@@ -53,6 +85,34 @@ function toBand(
   return `${fwd} L ${rev} Z`;
 }
 
+/**
+ * WeeklyChart renders a dual-line SVG chart comparing daily high and low temperatures
+ * across 7 days, with a filled gradient band between the two curves.
+ *
+ * **Coordinate system:**
+ * The chart has three nested spaces:
+ * - Container: measured via `onLayout` so it works in portrait AND landscape
+ * - SVG canvas: full container width, height capped by both width and screen height
+ * - Plot area: inner rectangle after subtracting padding (left for Y-labels, top/bottom margins)
+ *
+ * **Layout constants derived from theme:**
+ * - `paddingLeft` (Spacing.five = 32px) — room for Y-axis ° labels
+ * - `paddingTop` (Spacing.three = 16px) — space above the highest data point
+ * - `paddingBottom` (Spacing.five = 32px) — space for weekday labels at the bottom
+ * - `paddingRight` (Spacing.three = 16px) — right edge breathing room
+ *
+ * **Y-axis mapping:**
+ * SVG's origin is top-left, so higher temperatures produce smaller Y values.
+ * `y = paddingTop + ((maxTemp - temp) / tempRange) * plotHeight`
+ * Starting from `paddingTop`, each degree maps to `plotHeight / tempRange` pixels,
+ * and hotter = higher (smaller numeric Y).
+ *
+ * **X-axis mapping:**
+ * Days are evenly spaced across the plot width.
+ * `x = paddingLeft + xStep * i` where `xStep = plotWidth / (days.length - 1)`
+ *
+ * @param data - Array of `DailyWeather` objects (expects 7 days)
+ */
 export default function WeeklyChart({ data }: Props) {
   const { height: screenHeight } = useWindowDimensions();
   const [containerWidth, setContainerWidth] = useState(0);
