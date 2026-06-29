@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { View, Text, StyleSheet } from "react-native";
+import { View, Text, StyleSheet, ScrollView } from "react-native";
 import { BorderRadius, FontSizes, Spacing, colors } from "@/constants/theme";
 import { LocationContext, LocationData } from "@/contexts/LocationContext";
 import { WeatherContext } from "@/contexts/WeatherContext";
@@ -10,6 +10,7 @@ import LoadingShimmer from "@/components/LoadingShimmer";
 import ErrorMessage from "@/components/ErrorMessage";
 import GlassCard from "@/components/GlassCard";
 import ScreenWrapper from "@/components/ScreenWrapper";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 function Separator() {
   return <Text style={styles.separator}>— — — — —</Text>;
@@ -78,9 +79,20 @@ export default function CurrentlyScreen() {
   const { location } = useContext(LocationContext);
   const { weather, isLoading, error } = useContext(WeatherContext);
 
+  const insets = useSafeAreaInsets();
+
   return (
     <ScreenWrapper>
-      <View style={styles.container}>
+      <ScrollView
+        contentContainerStyle={{
+          flexGrow: 1,
+          justifyContent: "center",
+          paddingBottom: insets.bottom + Spacing.three,
+          paddingTop: insets.top + Spacing.three,
+          paddingLeft: insets.left + Spacing.three,
+          paddingRight: insets.right + Spacing.three,
+        }}
+      >
         {isLoading ? (
           <View style={styles.emptyBlock}>
             <LoadingShimmer />
@@ -98,18 +110,12 @@ export default function CurrentlyScreen() {
             </Text>
           </View>
         )}
-      </View>
+      </ScrollView>
     </ScreenWrapper>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: Spacing.three,
-    justifyContent: "center",
-  },
-
   glassCard: {
     borderRadius: BorderRadius.xlarge,
     padding: Spacing.five,

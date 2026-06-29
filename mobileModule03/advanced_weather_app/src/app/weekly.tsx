@@ -37,8 +37,12 @@ export default function WeeklyScreen() {
       <ScrollView
         contentContainerStyle={[
           styles.content,
-          { paddingBottom: insets.bottom },
-          { padding: Math.max(Spacing.three, insets.left) },
+          {
+            paddingBottom: insets.bottom + Spacing.three,
+            paddingTop: insets.top + Spacing.three,
+            paddingLeft: insets.left + Spacing.three,
+            paddingRight: insets.right + Spacing.three,
+          },
         ]}
       >
         {isLoading ? (
