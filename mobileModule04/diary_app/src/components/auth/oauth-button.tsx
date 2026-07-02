@@ -28,7 +28,7 @@ const LABELS: Record<Provider, string> = {
 
 const DEFAULT_ICONS: Record<Provider, number> = {
   google: require("@/assets/google.svg"),
-  github: require("@/assets/GitHub_dark.svg"),
+  github: require("@/assets/github.svg"),
 };
 
 const COLORS: Record<Provider, { bg: string; fg?: string; border: string }> = {
