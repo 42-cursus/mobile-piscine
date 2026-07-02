@@ -3,20 +3,18 @@ import { createClient } from "@supabase/supabase-js";
 import * as SecureStore from "expo-secure-store";
 import * as aesjs from "aes-js";
 import "react-native-get-random-values";
+import { Platform } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY!;
 
-// ponytail: encrypted session adapter — key in SecureStore, payload in AsyncStorage.
-// Upgrade path: if SecureStore key migration becomes an issue, add a versioned key namespace.
 class ExpoSecureStoreAdapter {
   private encryptionKey = "supabase-auth-encryption-key";
 
   private async getEncryptionKey(): Promise<string> {
     let key = await SecureStore.getItemAsync(this.encryptionKey);
     if (!key) {
-      // Generate a 256-bit key (32 bytes), base64 it for storage.
       const raw = new Uint8Array(32);
       crypto.getRandomValues(raw);
       key = btoa(String.fromCharCode(...raw));
