@@ -81,7 +81,7 @@ export default function NewEntryScreen() {
             value={content}
             onChangeText={setContent}
             multiline
-            style={[styles.input, styles.content]}
+            style={styles.content}
           />
         </View>
       </ScrollView>
