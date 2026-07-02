@@ -1,10 +1,10 @@
 import { Platform, StyleSheet, Text, type TextProps } from 'react-native';
 
-import { Fonts, ThemeColor } from '@/constants/theme';
+import { FontSizes, Fonts, ThemeColor } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 export type ThemedTextProps = TextProps & {
-  type?: 'default' | 'title' | 'small' | 'smallBold' | 'subtitle' | 'link' | 'linkPrimary' | 'code';
+  type?: 'default' | 'title' | 'small' | 'smallBold' | 'subtitle' | 'link' | 'linkPrimary' | 'code' | 'button';
   themeColor?: ThemeColor;
 };
 
@@ -22,6 +22,7 @@ export function ThemedText({ style, type = 'default', themeColor, ...rest }: The
         type === 'subtitle' && styles.subtitle,
         type === 'link' && styles.link,
         type === 'linkPrimary' && styles.linkPrimary,
+        type === 'button' && styles.button,
         type === 'code' && styles.code,
         style,
       ]}
@@ -32,42 +33,47 @@ export function ThemedText({ style, type = 'default', themeColor, ...rest }: The
 
 const styles = StyleSheet.create({
   small: {
-    fontSize: 14,
+    fontSize: FontSizes.small,
     lineHeight: 20,
     fontWeight: 500,
   },
   smallBold: {
-    fontSize: 14,
+    fontSize: FontSizes.small,
     lineHeight: 20,
     fontWeight: 700,
   },
   default: {
-    fontSize: 16,
+    fontSize: FontSizes.medium,
     lineHeight: 24,
     fontWeight: 500,
   },
   title: {
-    fontSize: 48,
+    fontSize: FontSizes.title,
     fontWeight: 600,
     lineHeight: 52,
   },
   subtitle: {
-    fontSize: 32,
+    fontSize: FontSizes.subtitle,
     lineHeight: 44,
     fontWeight: 600,
   },
   link: {
     lineHeight: 30,
-    fontSize: 14,
+    fontSize: FontSizes.small,
   },
   linkPrimary: {
     lineHeight: 30,
-    fontSize: 14,
+    fontSize: FontSizes.small,
     color: '#3c87f7',
+  },
+  button: {
+    fontSize: FontSizes.small,
+    fontWeight: "600",
+    lineHeight: 20,
   },
   code: {
     fontFamily: Fonts.mono,
     fontWeight: Platform.select({ android: 700 }) ?? 500,
-    fontSize: 12,
+    fontSize: FontSizes.xs,
   },
 });
