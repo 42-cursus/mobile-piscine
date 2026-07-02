@@ -1,7 +1,7 @@
 import { TextInput, StyleSheet } from "react-native";
 import type { StyleProp, TextStyle } from "react-native";
 
-import { BorderRadius, Spacing, colors } from "@/constants/theme";
+import { BorderRadius, FontSizes, Spacing, colors } from "@/constants/theme";
 
 type Props = {
   placeholder: string;
@@ -40,10 +40,10 @@ export function TextField({
 
 const styles = StyleSheet.create({
   base: {
-    borderWidth: 1,
+    // borderWidth: 1,
     borderRadius: BorderRadius.medium,
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.two,
-    fontSize: 16,
+    fontSize: FontSizes.medium,
   },
 });
