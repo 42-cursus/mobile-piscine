@@ -1,8 +1,7 @@
 import { Stack, DarkTheme, DefaultTheme, ThemeProvider } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
-import { Platform, StyleSheet } from "react-native";
+import { Platform, StyleSheet, useColorScheme } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useColorScheme } from "react-native";
 
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { ThemedText } from "@/components/themed-text";
