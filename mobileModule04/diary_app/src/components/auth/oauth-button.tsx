@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Alert, Platform } from "react-native";
+import { Alert } from "react-native";
 import * as WebBrowser from "expo-web-browser";
 import * as AuthSession from "expo-auth-session";
 import { supabase } from "@/lib/supabase";
@@ -50,15 +50,6 @@ export function OAuthButton({ provider, symbol, iconSource }: Props) {
   async function onPress() {
     setBusy(true);
     try {
-      if (Platform.OS === "web") {
-        const { error } = await supabase.auth.signInWithOAuth({
-          provider,
-          options: { redirectTo: window.location.origin },
-        });
-        if (error) throw error;
-        return;
-      }
-
       const { data, error } = await supabase.auth.signInWithOAuth({
         provider,
         options: { redirectTo: REDIRECT_URI, skipBrowserRedirect: true },

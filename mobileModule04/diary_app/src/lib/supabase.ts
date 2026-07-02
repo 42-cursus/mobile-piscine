@@ -3,7 +3,6 @@ import { createClient } from "@supabase/supabase-js";
 import * as SecureStore from "expo-secure-store";
 import * as aesjs from "aes-js";
 import "react-native-get-random-values";
-import { Platform } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL!;
@@ -54,16 +53,11 @@ class ExpoSecureStoreAdapter {
   }
 }
 
-const storage =
-  Platform.OS === "web" ? undefined : new ExpoSecureStoreAdapter();
-
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
-    storage: storage as any,
+    storage: new ExpoSecureStoreAdapter() as any,
     autoRefreshToken: true,
     persistSession: true,
-    // Web: supabase-js auto-detects the code in the URL after OAuth redirect back.
-    // Native: harmless (no browser URL to detect).
-    detectSessionInUrl: Platform.OS === "web",
+    detectSessionInUrl: false,
   },
 });
