@@ -4,7 +4,7 @@ import * as WebBrowser from "expo-web-browser";
 import * as AuthSession from "expo-auth-session";
 import { supabase } from "@/lib/supabase";
 import { Button } from "@/components/button";
-import { Colors } from "@/constants/theme";
+import { colors } from "@/constants/theme";
 import { type SymbolViewProps } from "expo-symbols";
 import type { ImageSource } from "expo-image";
 
@@ -33,13 +33,13 @@ const DEFAULT_ICONS: Record<Provider, number> = {
 
 const COLORS: Record<Provider, { bg: string; fg?: string; border: string }> = {
   google: {
-    bg: Colors.light.backgroundLight,
-    border: Colors.light.backgroundDark,
+    bg: colors.backgroundLight,
+    border: colors.backgroundDark,
   },
   github: {
-    bg: Colors.light.textSecondary,
-    fg: Colors.light.background,
-    border: Colors.light.textSecondary,
+    bg: colors.textSecondary,
+    fg: colors.background,
+    border: colors.textSecondary,
   },
 };
 
@@ -94,7 +94,7 @@ export function OAuthButton({ provider, symbol, iconSource }: Props) {
       label={LABELS[provider]}
       onPress={onPress}
       busy={busy}
-      colors={c}
+      palette={c}
       symbol={symbol}
       iconSource={symbol ? undefined : (iconSource ?? DEFAULT_ICONS[provider])}
     />

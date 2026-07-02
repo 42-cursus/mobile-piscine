@@ -8,13 +8,12 @@ import {
 import { Image, ImageSource } from "expo-image";
 import { SymbolView, type SymbolViewProps } from "expo-symbols";
 import { ThemedText } from "./themed-text";
-import { BorderRadius, FontSizes, Spacing } from "@/constants/theme";
-import { useTheme } from "@/hooks/use-theme";
+import { BorderRadius, FontSizes, Spacing, colors } from "@/constants/theme";
 
 type Props = {
   label: string;
   onPress: () => void;
-  colors?: { bg: string; fg?: string; border: string };
+  palette?: { bg: string; fg?: string; border: string };
   busy?: boolean;
   disabled?: boolean;
   style?: ViewStyle;
@@ -25,17 +24,16 @@ type Props = {
 export function Button({
   label,
   onPress,
-  colors,
+  palette,
   busy,
   disabled,
   style,
   symbol,
   iconSource,
 }: Props) {
-  const theme = useTheme();
-  const { bg = theme.backgroundLight, border = theme.backgroundDark } =
-    colors ?? {};
-  const fg = colors?.fg ?? theme.text;
+  const { bg = colors.backgroundLight, border = colors.backgroundDark } =
+    palette ?? {};
+  const fg = palette?.fg ?? colors.text;
 
   return (
     <Pressable

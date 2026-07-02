@@ -1,30 +1,29 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { OAuthButton } from "@/components/auth/oauth-button";
 import { ThemedText } from "@/components/themed-text";
-import { ThemedView } from "@/components/themed-view";
-import { Spacing } from "@/constants/theme";
+import { colors, Spacing } from "@/constants/theme";
 
 export default function LoginScreen() {
   return (
-    <ThemedView style={styles.container}>
+    <View style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.hero}>
+        <View style={styles.hero}>
           <ThemedText type="title" style={styles.title}>
             Diary
           </ThemedText>
           <ThemedText themeColor="textSecondary" style={styles.subtitle}>
             Sign in to start writing your day.
           </ThemedText>
-        </ThemedView>
+        </View>
 
-        <ThemedView style={styles.actions}>
+        <View style={styles.actions}>
           <OAuthButton provider="google" />
           <OAuthButton provider="github" />
-        </ThemedView>
+        </View>
       </SafeAreaView>
-    </ThemedView>
+    </View>
   );
 }
 
@@ -33,6 +32,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     flexDirection: "row",
+    backgroundColor: colors.background,
   },
   safeArea: {
     flex: 1,

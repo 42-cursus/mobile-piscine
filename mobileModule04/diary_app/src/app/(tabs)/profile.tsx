@@ -1,10 +1,9 @@
-import { Image, StyleSheet } from "react-native";
+import { Image, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Button } from "@/components/button";
 import { ThemedText } from "@/components/themed-text";
-import { ThemedView } from "@/components/themed-view";
-import { Spacing } from "@/constants/theme";
+import { colors, Spacing } from "@/constants/theme";
 import { useAuth } from "@/context/AuthContext";
 
 export default function ProfileScreen() {
@@ -12,7 +11,7 @@ export default function ProfileScreen() {
   const avatar = session?.user?.user_metadata?.avatar_url as string | undefined;
 
   return (
-    <ThemedView style={styles.container}>
+    <View style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
         {avatar ? (
           <Image source={{ uri: avatar }} style={styles.avatar} />
@@ -28,7 +27,7 @@ export default function ProfileScreen() {
           style={styles.signOut}
         />
       </SafeAreaView>
-    </ThemedView>
+    </View>
   );
 }
 
@@ -37,6 +36,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     flexDirection: "row",
+    backgroundColor: colors.background,
   },
   safeArea: {
     flex: 1,

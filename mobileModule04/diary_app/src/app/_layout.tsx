@@ -1,17 +1,17 @@
-import { Stack, DarkTheme, DefaultTheme, ThemeProvider } from "expo-router";
+import { Stack, DefaultTheme, ThemeProvider } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
-import { Platform, StyleSheet, useColorScheme } from "react-native";
+import { Platform, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { ThemedText } from "@/components/themed-text";
-import { ThemedView } from "@/components/themed-view";
+import { colors } from "@/constants/theme";
 
 SplashScreen.preventAutoHideAsync();
 
 function PlatformBlocker() {
   return (
-    <ThemedView style={styles.blocker}>
+    <View style={styles.blocker}>
       <SafeAreaView style={styles.blockerContent}>
         <ThemedText
           type="title"
@@ -24,7 +24,7 @@ function PlatformBlocker() {
         </ThemedText>
         <ThemedText type="code">vpr android</ThemedText>
       </SafeAreaView>
-    </ThemedView>
+    </View>
   );
 }
 
@@ -35,6 +35,7 @@ function RootNav() {
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Protected guard={!!session}>
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="entry" />
       </Stack.Protected>
       <Stack.Protected guard={!session}>
         <Stack.Screen name="login" />
@@ -44,10 +45,9 @@ function RootNav() {
 }
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
   if (Platform.OS !== "android") return <PlatformBlocker />;
   return (
-    <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
+    <ThemeProvider value={DefaultTheme}>
       <AuthProvider>
         <RootNav />
       </AuthProvider>
@@ -60,6 +60,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
+    backgroundColor: colors.background,
   },
   blockerContent: {
     flex: 1,
