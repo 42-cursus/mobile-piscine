@@ -76,7 +76,6 @@ export function Button({
 const styles = StyleSheet.create({
   base: {
     width: "100%",
-    maxWidth: 320,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
