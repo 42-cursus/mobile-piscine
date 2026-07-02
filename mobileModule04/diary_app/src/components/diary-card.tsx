@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, View } from "react-native";
 
 import { ThemedText } from "@/components/themed-text";
+import { FeelingDot } from "@/components/feeling-scale";
 import { BorderRadius, Spacing, colors } from "@/constants/theme";
 import { formatEntryDate, type DiaryEntry } from "@/lib/diary";
 
@@ -19,11 +20,7 @@ export function DiaryCard({ entry, onPress }: Props) {
           <ThemedText type="small" themeColor="textSecondary">
             {formatEntryDate(entry.entry_date)}
           </ThemedText>
-          <View style={[styles.pill, { backgroundColor: colors.accent }]}>
-            <ThemedText type="smallBold" style={{ color: colors.background }}>
-              {entry.feeling}
-            </ThemedText>
-          </View>
+          <FeelingDot level={entry.feeling} size={24} />
         </View>
         <ThemedText type="smallBold" style={styles.title}>
           {entry.title}

@@ -4,6 +4,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 
 import { Button } from "@/components/button";
+import { FeelingDot } from "@/components/feeling-scale";
 import { ThemedText } from "@/components/themed-text";
 import { BorderRadius, Spacing, colors } from "@/constants/theme";
 import {
@@ -68,11 +69,7 @@ export default function EntryScreen() {
             <ThemedText type="small" themeColor="textSecondary">
               {formatEntryDate(entry.entry_date)}
             </ThemedText>
-            <View style={[styles.pill, { backgroundColor: colors.accent }]}>
-              <ThemedText type="smallBold" style={{ color: colors.background }}>
-                {entry.feeling}
-              </ThemedText>
-            </View>
+            <FeelingDot level={entry.feeling} size={32} />
           </View>
           <ThemedText type="subtitle" style={styles.title}>
             {entry.title}

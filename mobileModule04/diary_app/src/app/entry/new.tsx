@@ -5,6 +5,7 @@ import { router } from "expo-router";
 
 import { Button } from "@/components/button";
 import { TextField } from "@/components/text-field";
+import { FeelingPicker, type FeelingKey } from "@/components/feeling-scale";
 import { ThemedText } from "@/components/themed-text";
 import { useAuth } from "@/context/AuthContext";
 import { BorderRadius, Spacing, colors } from "@/constants/theme";
@@ -15,7 +16,7 @@ export default function NewEntryScreen() {
   const date = todayISO();
 
   const [title, setTitle] = useState("");
-  const [feeling, setFeeling] = useState("");
+  const [feeling, setFeeling] = useState<FeelingKey>("neutral");
   const [content, setContent] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -29,7 +30,7 @@ export default function NewEntryScreen() {
       await createEntry({
         entry_date: date,
         title: title.trim(),
-        feeling: feeling.trim() || "—",
+        feeling,
         content: content.trim(),
         user_id: session!.user.id,
         email: session!.user.email ?? "",
@@ -43,64 +44,62 @@ export default function NewEntryScreen() {
   }
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <SafeAreaView edges={["bottom"]} style={styles.safeArea}>
-        <ScrollView
-          contentContainerStyle={styles.form}
-          keyboardShouldPersistTaps="handled"
+    <SafeAreaView edges={["bottom"]} style={[styles.container]}>
+      <ScrollView
+        contentContainerStyle={styles.form}
+        keyboardShouldPersistTaps="handled"
+      >
+        <ThemedText
+          type="small"
+          themeColor="textSecondary"
+          style={[
+            styles.chip,
+            {
+              backgroundColor: colors.backgroundLight,
+              borderColor: colors.backgroundDark,
+            },
+          ]}
         >
-          <View
-            style={[
-              styles.chip,
-              {
-                backgroundColor: colors.backgroundLight,
-                borderColor: colors.backgroundDark,
-              },
-            ]}
-          >
-            <ThemedText type="small" themeColor="textSecondary">
-              {formatEntryDate(date)}
-            </ThemedText>
-          </View>
+          {formatEntryDate(date)}
+        </ThemedText>
+
+        <TextField placeholder="Title" value={title} onChangeText={setTitle} />
+
+        <View style={{ gap: Spacing.one }}>
+          <ThemedText style={{ paddingLeft: Spacing.two }}>
+            How are you feeling today ?
+          </ThemedText>
+          <FeelingPicker value={feeling} onChange={setFeeling} />
+        </View>
+
+        <View style={{ gap: Spacing.one }}>
+          <ThemedText style={{ paddingLeft: Spacing.two }}>
+            Write a few words about your day
+          </ThemedText>
           <TextField
-            placeholder="Title"
-            value={title}
-            onChangeText={setTitle}
-            style={styles.input}
-          />
-          <TextField
-            placeholder="Feeling (e.g. calm, happy, tired)"
-            value={feeling}
-            onChangeText={setFeeling}
-            style={styles.input}
-          />
-          <TextField
-            placeholder="Write about your day..."
+            placeholder="What happened today ?"
             value={content}
             onChangeText={setContent}
             multiline
             style={[styles.input, styles.content]}
           />
-        </ScrollView>
-        <View style={styles.footer}>
-          <Button
-            label="Save entry"
-            onPress={onSave}
-            busy={busy}
-            palette={{ bg: colors.accent, fg: colors.background, border: colors.accent }}
-          />
         </View>
-      </SafeAreaView>
-    </View>
+      </ScrollView>
+
+      <Button label="Save entry" onPress={onSave} busy={busy} />
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1 },
-  safeArea: { flex: 1 },
+  container: {
+    flex: 1,
+    backgroundColor: colors.background,
+    paddingHorizontal: Spacing.two,
+    paddingVertical: Spacing.three,
+  },
   form: {
-    padding: Spacing.three,
-    gap: Spacing.two,
+    gap: Spacing.four,
   },
   chip: {
     alignSelf: "flex-start",
@@ -109,12 +108,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.two,
     paddingVertical: Spacing.one,
   },
-  input: {},
   content: {
     minHeight: 160,
     textAlignVertical: "top",
-  },
-  footer: {
-    padding: Spacing.three,
   },
 });
