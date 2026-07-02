@@ -55,7 +55,7 @@ class ExpoSecureStoreAdapter {
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
-    storage: new ExpoSecureStoreAdapter() as any,
+    storage: Platform.OS !== "web" ? (new ExpoSecureStoreAdapter() as any) : undefined,
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: false,
