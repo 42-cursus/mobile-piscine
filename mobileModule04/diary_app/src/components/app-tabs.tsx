@@ -12,12 +12,24 @@ export default function AppTabs() {
       backgroundColor={colors.background}
       indicatorColor={colors.backgroundLight}
       labelStyle={{ selected: { color: colors.text } }}
+      rippleColor={colors.backgroundLight}
+      iconColor={{ default: colors.text, selected: colors.accent }}
     >
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>Diary</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
-          sf={{ default: "house", selected: "house.fill" }}
-          md={{ default: "home", selected: "home_filled" }}
+          sf={{
+            default: "rectangle.on.rectangle.angled",
+            selected: "rectangle.on.rectangle.angled",
+          }}
+          md={{ default: "note_stack", selected: "note_stack" }}
+        />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="profile">
+        <NativeTabs.Trigger.Label>Profile</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf={{ default: "person", selected: "person.fill" }}
+          md={{ default: "person", selected: "person" }}
         />
       </NativeTabs.Trigger>
     </NativeTabs>
