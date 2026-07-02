@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { Image, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Button } from "@/components/button";
@@ -16,9 +16,17 @@ export default function HomeScreen() {
         <ThemedText type="title" style={styles.title}>
           My Diary
         </ThemedText>
+
+        {session?.user?.user_metadata?.avatar_url && (
+          <Image
+            source={{ uri: session.user.user_metadata.avatar_url }}
+            style={styles.avatar}
+          />
+        )}
         <ThemedText themeColor="textSecondary">
           Welcome, {session?.user?.email ?? "user"}
         </ThemedText>
+
         <Button
           label="Sign out"
           symbol={{ android: "logout" }}
@@ -46,6 +54,11 @@ const styles = StyleSheet.create({
   },
   title: {
     textAlign: "center",
+  },
+  avatar: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
   },
   signOut: {
     marginTop: Spacing.four,
