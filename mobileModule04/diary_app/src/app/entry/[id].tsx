@@ -62,41 +62,44 @@ export default function EntryScreen() {
   }
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <SafeAreaView edges={["bottom"]} style={styles.safeArea}>
-        <ScrollView contentContainerStyle={styles.body}>
-          <View style={styles.row}>
-            <ThemedText type="small" themeColor="textSecondary">
-              {formatEntryDate(entry.entry_date)}
-            </ThemedText>
-            <FeelingDot level={entry.feeling} size={32} />
-          </View>
-          <ThemedText type="subtitle" style={styles.title}>
-            {entry.title}
+    <SafeAreaView edges={["bottom"]} style={styles.container}>
+      <ScrollView contentContainerStyle={styles.body}>
+        <View style={styles.row}>
+          <ThemedText
+            type="small"
+            themeColor="textSecondary"
+            style={styles.pill}
+          >
+            {formatEntryDate(entry.entry_date)}
           </ThemedText>
-          <ThemedText style={styles.content}>{entry.content}</ThemedText>
-        </ScrollView>
-        <View style={styles.footer}>
-          <Button
-            label="Delete entry"
-            symbol={{ android: "delete" }}
-            onPress={onDelete}
-            busy={busy}
-            palette={{
-              bg: colors.backgroundLight,
-              fg: colors.accent,
-              border: colors.backgroundDark,
-            }}
-          />
+          <FeelingDot level={entry.feeling} size={40} />
         </View>
-      </SafeAreaView>
-    </View>
+
+        <ThemedText type="subtitle">{entry.title}</ThemedText>
+
+        <ThemedText>{entry.content}</ThemedText>
+      </ScrollView>
+
+      <View style={styles.footer}>
+        <Button
+          label="Delete entry"
+          symbol={{ android: "delete" }}
+          onPress={onDelete}
+          busy={busy}
+          palette={{
+            fg: colors.accent,
+          }}
+        />
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1 },
-  safeArea: { flex: 1 },
+  container: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
   center: { flex: 1, alignItems: "center", justifyContent: "center" },
   body: {
     padding: Spacing.three,
@@ -108,18 +111,13 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   pill: {
+    alignSelf: "flex-start",
     borderRadius: BorderRadius.full,
+    borderWidth: 1,
     paddingHorizontal: Spacing.two,
-    paddingVertical: 2,
-  },
-  title: {
-    marginTop: Spacing.one,
-  },
-  content: {
-    lineHeight: 24,
-    fontSize: 16,
-    fontWeight: 500,
-    marginTop: Spacing.one,
+    paddingVertical: Spacing.one,
+    backgroundColor: colors.backgroundLight,
+    borderColor: colors.backgroundDark,
   },
   footer: {
     padding: Spacing.three,
