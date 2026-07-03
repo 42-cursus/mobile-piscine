@@ -1,30 +1,28 @@
-import { Stack, DefaultTheme, ThemeProvider } from "expo-router";
+import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
-import { Platform, StyleSheet, View } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { ThemedText } from "@/components/themed-text";
-import { colors } from "@/constants/theme";
+import { colors, Spacing } from "@/constants/theme";
 
 SplashScreen.preventAutoHideAsync();
 
 function PlatformBlocker() {
   return (
-    <View style={styles.blocker}>
-      <SafeAreaView style={styles.blockerContent}>
-        <ThemedText
-          type="title"
-          style={{ fontWeight: "bold", textAlign: "center" }}
-        >
-          Android only
-        </ThemedText>
-        <ThemedText type="default" style={{ textAlign: "center" }}>
-          Diary App is built for Android. Run on a device or emulator:
-        </ThemedText>
-        <ThemedText type="code">vpr android</ThemedText>
-      </SafeAreaView>
-    </View>
+    <SafeAreaView style={styles.blocker}>
+      <ThemedText
+        type="title"
+        style={{ fontWeight: "bold", textAlign: "center" }}
+      >
+        Android only
+      </ThemedText>
+      <ThemedText type="default" style={{ textAlign: "center" }}>
+        Diary App is built for Android. Run on a device or emulator:
+      </ThemedText>
+      <ThemedText type="code">vpr android</ThemedText>
+    </SafeAreaView>
   );
 }
 
@@ -47,26 +45,19 @@ function RootNav() {
 export default function RootLayout() {
   if (Platform.OS !== "android") return <PlatformBlocker />;
   return (
-    <ThemeProvider value={DefaultTheme}>
-      <AuthProvider>
-        <RootNav />
-      </AuthProvider>
-    </ThemeProvider>
+    <AuthProvider>
+      <RootNav />
+    </AuthProvider>
   );
 }
 
 const styles = StyleSheet.create({
   blocker: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
     backgroundColor: colors.background,
-  },
-  blockerContent: {
-    flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    padding: 24,
-    gap: 16,
+    padding: Spacing.four,
+    gap: Spacing.three,
   },
 });
