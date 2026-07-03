@@ -13,7 +13,7 @@ import { BorderRadius, FontSizes, Spacing, colors } from "@/constants/theme";
 type Props = {
   label: string;
   onPress: () => void;
-  palette?: { bg: string; fg?: string; border: string };
+  palette?: { bg?: string; fg?: string; border?: string };
   busy?: boolean;
   disabled?: boolean;
   style?: ViewStyle;
