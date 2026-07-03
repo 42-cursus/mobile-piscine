@@ -49,17 +49,7 @@ export default function NewEntryScreen() {
         contentContainerStyle={styles.form}
         keyboardShouldPersistTaps="handled"
       >
-        <ThemedText
-          type="small"
-          themeColor="textSecondary"
-          style={[
-            styles.chip,
-            {
-              backgroundColor: colors.backgroundLight,
-              borderColor: colors.backgroundDark,
-            },
-          ]}
-        >
+        <ThemedText type="small" themeColor="textSecondary" style={styles.pill}>
           {formatEntryDate(date)}
         </ThemedText>
 
@@ -101,12 +91,14 @@ const styles = StyleSheet.create({
   form: {
     gap: Spacing.four,
   },
-  chip: {
+  pill: {
     alignSelf: "flex-start",
     borderRadius: BorderRadius.full,
     borderWidth: 1,
     paddingHorizontal: Spacing.two,
     paddingVertical: Spacing.one,
+    backgroundColor: colors.backgroundLight,
+    borderColor: colors.backgroundDark,
   },
   content: {
     minHeight: 160,
