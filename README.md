@@ -2,13 +2,12 @@
     <h1>• 42 Mobile Piscine •</h1>
     <sub>42 school mobile development piscine — 6 modules, Expo + React Native</sub>
     <br><br>
-    <img src="https://img.shields.io/badge/Expo-55-000020?style=for-the-badge&logo=expo&logoColor=D9E0EE&labelColor=000000">
-    <img src="https://img.shields.io/badge/React_Native-0.83-61DAFB?style=for-the-badge&logo=react&logoColor=D9E0EE&labelColor=000000">
-    <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=D9E0EE&labelColor=000000">
+    <img src="https://img.shields.io/badge/Expo-55_/_57-000020?style=for-the-badge&logo=expo&logoColor=D9E0EE&labelColor=000000">
+    <img src="https://img.shields.io/badge/React_Native-0.83_/_0.86-61DAFB?style=for-the-badge&logo=react&logoColor=D9E0EE&labelColor=000000">
+    <img src="https://img.shields.io/badge/TypeScript-5.9_/_6.0-3178C6?style=for-the-badge&logo=typescript&logoColor=D9E0EE&labelColor=000000">
     <br>
     <img src="https://img.shields.io/badge/Supabase-2.11-3FCF8E?style=for-the-badge&logo=supabase&logoColor=D9E0EE&labelColor=000000">
-    <img src="https://img.shields.io/badge/Firebase-Auth-orange?style=for-the-badge&logo=firebase&logoColor=D9E0EE&labelColor=000000">
-    <img src="https://img.shields.io/badge/42-School-0000FF?style=for-the-badge&logo=42&logoColor=D9E0EE&labelColor=000000">
+    <img src="https://img.shields.io/badge/School%20project-000000?style=for-the-badge&logo=42&logoColor=white">
     <br><br>
     <a href="#modules">Modules</a>
     ·
@@ -29,7 +28,7 @@
 | **01** | Structure and Logic | BottomBar, TopBar navigation | `weather_app` |
 | **02** | API and Data Management | GPS, Open-Meteo API integration | `medium_weather_app` |
 | **03** | Design | Styling, charts, polished UI | `advanced_weather_app` |
-| **04** | Auth and Database | OAuth, Firebase/Supabase CRUD | `diary_app` |
+| **04** | Auth and Database | OAuth, Supabase CRUD | `diary_app` |
 | **05** | Manage Data and Display | Stats, calendar view | `advanced_diary_app` |
 
 Modules 01–03 build incrementally on the **weather app**. Modules 04–05 build on the **diary app**.
@@ -40,9 +39,11 @@ Modules 01–03 build incrementally on the **weather app**. Modules 04–05 buil
     <h2 id="apps">• apps •</h2>
 </div>
 
-**Weather App** — geolocation-based weather with tabbed views (Currently, Today, Weekly), built with Expo Router and `unstable-native-tabs`.
+**Calculator App** (`mobileModule00`) — basic calculator UI with mathjs evaluation and haptic feedback.
 
-**Diary App** — authenticated journal with OAuth login, encrypted entries (AES), calendar view, and stats dashboard. Uses Supabase for backend.
+**Weather App** (`mobileModule01` → `mobileModule02` → `mobileModule03`) — evolves from basic tab navigation to GPS-powered Open-Meteo API integration to polished design with SVG charts, gradients, and blur effects.
+
+**Diary App** (`mobileModule04` → `mobileModule05`) — OAuth login with Supabase, AES-encrypted journal entries, secure storage. Gains calendar view, entry stats, and a dashboard. Uses Expo 57.
 
 <br>
 
@@ -66,14 +67,3 @@ npx expo start
 - Node.js 18+
 - npm 11+
 - Expo Go app (physical device) or Android/iOS simulator
-
-<br>
-
-<div align="center">
-    <h2 id="rules">• rules •</h2>
-</div>
-
-- **One repo per module** — each `mobileModule0X` is a separate turn-in, not a monorepo
-- **Exact folder names** — directory and project names must match the subject
-- **Copy forward** — modules build on each other; rename the app each iteration
-- **Clean up** — remove non-turn-in files before pushing
