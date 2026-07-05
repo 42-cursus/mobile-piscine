@@ -7,9 +7,10 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useFocusEffect } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 
 import { Button } from "@/components/button";
+import { DiaryCard } from "@/components/diary-card";
 import { FeelingBar } from "@/components/feeling-bar";
 import { ThemedText } from "@/components/themed-text";
 import { BorderRadius, FontSizes, Spacing, colors } from "@/constants/theme";
@@ -18,6 +19,7 @@ import {
   computeStats,
   formatEntryDate,
   listEntries,
+  type DiaryEntry,
   type DiaryStats,
 } from "@/lib/diary";
 
@@ -28,6 +30,7 @@ export default function ProfileScreen() {
   const email = (session?.user?.email ?? "") as string;
 
   const [stats, setStats] = useState<DiaryStats | null>(null);
+  const [recent, setRecent] = useState<DiaryEntry[]>([]);
 
   useFocusEffect(
     useCallback(() => {
@@ -35,9 +38,14 @@ export default function ProfileScreen() {
       (async () => {
         try {
           const entries = await listEntries();
-          if (active) setStats(computeStats(entries));
+          if (!active) return;
+          setStats(computeStats(entries));
+          setRecent(entries.slice(0, 2));
         } catch {
-          if (active) setStats(null);
+          if (active) {
+            setStats(null);
+            setRecent([]);
+          }
         }
       })();
       return () => {
@@ -100,6 +108,23 @@ export default function ProfileScreen() {
                 ))}
               </View>
             </View>
+
+            {recent.length > 0 ? (
+              <View style={styles.card}>
+                <ThemedText type="smallBold" style={styles.cardTitle}>
+                  Recent entries
+                </ThemedText>
+                <View style={{ gap: Spacing.two }}>
+                  {recent.map((e) => (
+                    <DiaryCard
+                      key={e.id}
+                      entry={e}
+                      onPress={() => router.push(`/entry/${e.id}`)}
+                    />
+                  ))}
+                </View>
+              </View>
+            ) : null}
           </View>
         )}
 
