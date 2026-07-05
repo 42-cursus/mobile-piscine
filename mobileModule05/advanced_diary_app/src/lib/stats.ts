@@ -35,22 +35,17 @@ export function computeStats(
     }
   }
 
-  const feelings: FeelingStat[] = FEELINGS.map((f) => {
-    const count = counts.get(f.key) ?? 0;
-    return {
-      key: f.key,
-      label: f.label,
-      color: f.color,
-      count,
-      pct: total > 0 ? Math.round((count / total) * 100) : 0,
-    };
-  }).sort(
+  const order = new Map(FEELINGS.map((f, i) => [f.key, i]));
+  const feelings: FeelingStat[] = FEELINGS.map((f) => ({
+    key: f.key,
+    label: f.label,
+    color: f.color,
+    count: counts.get(f.key) ?? 0,
+    pct: total > 0 ? Math.round(((counts.get(f.key) ?? 0) / total) * 100) : 0,
+  })).sort(
     (a, b) =>
-      b.count - a.count ||
-      FEELINGS.findIndex((x) => x.key === a.key) -
-        FEELINGS.findIndex((x) => x.key === b.key),
+      b.count - a.count || (order.get(a.key) ?? 0) - (order.get(b.key) ?? 0),
   );
 
   return { total, thisMonth, lastEntryDate, feelings };
 }
-
