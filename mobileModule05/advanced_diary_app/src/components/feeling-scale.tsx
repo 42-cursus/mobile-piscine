@@ -9,28 +9,12 @@ import Svg, {
 } from "react-native-svg";
 
 import { BorderRadius, colors, Spacing } from "@/constants/theme";
+import { FEELINGS, feelingColor, type FeelingKey } from "@/constants/feelings";
 
-export type FeelingKey =
-  | "very_sad"
-  | "sad"
-  | "neutral"
-  | "happy"
-  | "very_happy";
-
-export const FEELINGS: { key: FeelingKey; color: string }[] = [
-  { key: "very_sad", color: "#ef4444" },
-  { key: "sad", color: "#8b5cf6" },
-  { key: "neutral", color: "#3b82f6" },
-  { key: "happy", color: "#eab308" },
-  { key: "very_happy", color: "#22c55e" },
-];
+export { FEELINGS, feelingColor, type FeelingKey };
 
 const BY_KEY = new Map(FEELINGS.map((f) => [f.key, f]));
 const FALLBACK = FEELINGS[2];
-
-export function feelingColor(key: string): string {
-  return (BY_KEY.get(key as FeelingKey) ?? FALLBACK).color;
-}
 
 type Shape = { half: number; depth: number; smile: boolean | null };
 
