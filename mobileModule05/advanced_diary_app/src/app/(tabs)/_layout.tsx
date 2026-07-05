@@ -5,14 +5,14 @@ import { colors } from "@/constants/theme";
 export default function TabsLayout() {
   return (
     <NativeTabs
-      backgroundColor={colors.background}
+      backgroundColor={colors.backgroundLight}
       indicatorColor={colors.backgroundLight}
       labelStyle={{ selected: { color: colors.text } }}
       rippleColor={colors.backgroundLight}
       iconColor={{ default: colors.text, selected: colors.accent }}
     >
       <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Label>Diary</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>Agenda</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           sf={{
             default: "rectangle.on.rectangle.angled",
