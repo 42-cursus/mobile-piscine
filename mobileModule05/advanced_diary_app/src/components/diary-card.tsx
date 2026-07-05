@@ -51,11 +51,6 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
   },
-  pill: {
-    borderRadius: BorderRadius.full,
-    paddingHorizontal: Spacing.two,
-    paddingVertical: 2,
-  },
   title: {
     fontSize: 16,
     fontWeight: 700,
