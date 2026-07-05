@@ -19,7 +19,3 @@ const FALLBACK = FEELINGS[2];
 export function feelingColor(key: string): string {
   return (BY_KEY.get(key as FeelingKey) ?? FALLBACK).color;
 }
-
-export function feelingLabel(key: string): string {
-  return (BY_KEY.get(key as FeelingKey) ?? FALLBACK).label;
-}
