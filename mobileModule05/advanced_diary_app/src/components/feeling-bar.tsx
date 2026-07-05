@@ -24,7 +24,7 @@ export function FeelingBar({
             {stat.label}
           </ThemedText>
           {highlight ? (
-            <ThemedText style={styles.chip}>Most used</ThemedText>
+            <ThemedText style={styles.top_result}>Most used</ThemedText>
           ) : null}
         </View>
         <ThemedText type="small" themeColor="textSecondary">
@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: Spacing.two,
   },
-  chip: {
+  top_result: {
     fontSize: 10,
     color: colors.accent,
     fontWeight: "600",
