@@ -1,52 +1,79 @@
-# 42 Mobile Piscine
+<div align="center">
+    <h1>• 42 Mobile Piscine •</h1>
+    <sub>42 school mobile development piscine — 6 modules, Expo + React Native</sub>
+    <br><br>
+    <img src="https://img.shields.io/badge/Expo-55-000020?style=for-the-badge&logo=expo&logoColor=D9E0EE&labelColor=000000">
+    <img src="https://img.shields.io/badge/React_Native-0.83-61DAFB?style=for-the-badge&logo=react&logoColor=D9E0EE&labelColor=000000">
+    <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=D9E0EE&labelColor=000000">
+    <br>
+    <img src="https://img.shields.io/badge/Supabase-2.11-3FCF8E?style=for-the-badge&logo=supabase&logoColor=D9E0EE&labelColor=000000">
+    <img src="https://img.shields.io/badge/Firebase-Auth-orange?style=for-the-badge&logo=firebase&logoColor=D9E0EE&labelColor=000000">
+    <img src="https://img.shields.io/badge/42-School-0000FF?style=for-the-badge&logo=42&logoColor=D9E0EE&labelColor=000000">
+    <br><br>
+    <a href="#modules">Modules</a>
+    ·
+    <a href="#apps">Apps</a>
+    ·
+    <a href="#installation">Installation</a>
+</div>
 
-## Folder Structure
+<br>
 
-Each module is a **separate turn-in**. 42's Moulinette expects each module as its own Git repository.
+<div align="center">
+    <h2 id="modules">• modules •</h2>
+</div>
 
+| # | Module | Focus | Project |
+|---|--------|-------|---------|
+| **00** | Introduction to Mobile Development | Basic display, hello world, calculator UI | `calculator_app` |
+| **01** | Structure and Logic | BottomBar, TopBar navigation | `weather_app` |
+| **02** | API and Data Management | GPS, Open-Meteo API integration | `medium_weather_app` |
+| **03** | Design | Styling, charts, polished UI | `advanced_weather_app` |
+| **04** | Auth and Database | OAuth, Firebase/Supabase CRUD | `diary_app` |
+| **05** | Manage Data and Display | Stats, calendar view | `advanced_diary_app` |
+
+Modules 01–03 build incrementally on the **weather app**. Modules 04–05 build on the **diary app**.
+
+<br>
+
+<div align="center">
+    <h2 id="apps">• apps •</h2>
+</div>
+
+**Weather App** — geolocation-based weather with tabbed views (Currently, Today, Weekly), built with Expo Router and `unstable-native-tabs`.
+
+**Diary App** — authenticated journal with OAuth login, encrypted entries (AES), calendar view, and stats dashboard. Uses Supabase for backend.
+
+<br>
+
+<div align="center">
+    <h2 id="installation">• installation •</h2>
+</div>
+
+```bash
+# Clone and enter a module
+git clone <module-repo-url>
+cd mobileModule0X/project_name
+
+# Install dependencies
+npm install
+
+# Start development server
+npx expo start
 ```
-mobileModule00/          (git repo: mobileModule00)
-  ex00/                  - Basic display
-  ex01/                  - Say Hello to the World
-  ex02/                  - Calculator UI
-  calculator_app/        - Working calculator
-  en.subject.0.pdf
-  requirements.md
 
-mobileModule01/          (git repo: mobileModule01)
-  weather_app/           - BottomBar + TopBar
-  en.subject.1.pdf
-  requirements.md
+### Requirements
+- Node.js 18+
+- npm 11+
+- Expo Go app (physical device) or Android/iOS simulator
 
-mobileModule02/          (git repo: mobileModule02)
-  medium_weather_app/    - GPS + Open-Meteo API
-  en.subject.2.pdf
-  requirements.md
+<br>
 
-mobileModule03/          (git repo: mobileModule03)
-  advanced_weather_app/  - Design + charts
-  en.subject.3.pdf
-  requirements.md
+<div align="center">
+    <h2 id="rules">• rules •</h2>
+</div>
 
-mobileModule04/          (git repo: mobileModule04)
-  diary_app/             - OAuth + Firebase CRUD
-  en.subject.4.pdf
-  requirements.md
-
-mobileModule05/          (git repo: mobileModule05)
-  advanced_diary_app/    - Stats + calendar
-  en.subject.5.pdf
-  requirements.md
-```
-
-## Important Rules
-
-1. **One repo per module** - Do not turn in a monorepo. Each `mobileModule0X` folder must be its own Git repository on 42's intra.
-2. **Exact folder names** - The turn-in directory and project names must match the subject exactly (e.g., `calculator_app`, not `ex03`).
-3. **Copy forward** - Modules 01-03 build on the weather app (rename each time). Modules 04-05 build on the diary app (rename each time).
-4. **Remove non-turn-in files** - Clean up any extra folders (templates, tests, etc.) before pushing.
-
-## Notes
-
-- `mobileModule00/55-00/` is not part of the piscine subject. Remove or move outside before turn-in.
-- Subjects say Flutter, but Expo (React Native) is also valid if you adapt widgets/concepts.
+- **One repo per module** — each `mobileModule0X` is a separate turn-in, not a monorepo
+- **Exact folder names** — directory and project names must match the subject
+- **Copy forward** — modules build on each other; rename the app each iteration
+- **Clean up** — remove non-turn-in files before pushing
