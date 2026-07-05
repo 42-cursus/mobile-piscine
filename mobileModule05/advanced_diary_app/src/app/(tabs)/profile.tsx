@@ -54,88 +54,96 @@ export default function ProfileScreen() {
     }, []),
   );
 
-  const loading = stats == null;
+  if (stats == null) {
+    return (
+      <SafeAreaView style={styles.safeArea}>
+        <ActivityIndicator color={colors.accent} style={styles.loader} />
+      </SafeAreaView>
+    );
+  }
+
   const hasWinner =
-    stats != null &&
     stats.total > 0 &&
     (stats.feelings[1]
       ? stats.feelings[0].count > stats.feelings[1].count
       : true);
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={["bottom"]}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.identity}>
-          {avatar ? (
-            <Image source={{ uri: avatar }} style={styles.avatar} />
-          ) : null}
-          <ThemedText type="subtitle" style={styles.name}>
-            {name}
-          </ThemedText>
-          <ThemedText type="small" themeColor="textSecondary">
-            {email}
-          </ThemedText>
-        </View>
+    <ScrollView contentContainerStyle={styles.content}>
+      <View style={styles.identity}>
+        {avatar ? (
+          <Image source={{ uri: avatar }} style={styles.avatar} />
+        ) : null}
+        <ThemedText type="subtitle" style={styles.name}>
+          {name}
+        </ThemedText>
+        <ThemedText type="small" themeColor="textSecondary">
+          {email}
+        </ThemedText>
+      </View>
 
-        {loading ? (
-          <ActivityIndicator color={colors.accent} style={styles.loader} />
-        ) : (
-          <View style={{ gap: Spacing.three }}>
-            <View style={styles.statRow}>
-              <Stat label="Total entries" value={String(stats!.total)} />
-              <Stat label="This month" value={String(stats!.thisMonth)} />
-              <Stat
-                label="Last logged"
-                value={
-                  stats!.lastEntryDate
-                    ? formatEntryDate(stats!.lastEntryDate)
-                    : "—"
-                }
-              />
-            </View>
-
-            <View style={styles.card}>
-              <ThemedText type="smallBold" style={styles.cardTitle}>
-                Feelings
-              </ThemedText>
-              <View style={{ gap: Spacing.one }}>
-                {stats!.feelings.map((f, i) => (
-                  <FeelingBar
-                    key={f.key}
-                    stat={f}
-                    highlight={i === 0 && hasWinner}
-                  />
-                ))}
-              </View>
-            </View>
-
-            {recent.length > 0 ? (
-              <View style={styles.card}>
-                <ThemedText type="smallBold" style={styles.cardTitle}>
-                  Recent entries
-                </ThemedText>
-                <View style={{ gap: Spacing.two }}>
-                  {recent.map((e) => (
-                    <DiaryCard
-                      key={e.id}
-                      entry={e}
-                      onPress={() => router.push(`/entry/${e.id}`)}
-                    />
-                  ))}
-                </View>
-              </View>
-            ) : null}
-          </View>
-        )}
-
-        <Button
-          label="Sign out"
-          symbol={{ android: "logout" }}
-          onPress={signOut}
-          style={styles.signOut}
+      <View style={styles.statRow}>
+        <Stat label="Total entries" value={String(stats.total)} />
+        <Stat label="This month" value={String(stats.thisMonth)} />
+        <Stat
+          label="Last logged"
+          value={
+            stats.lastEntryDate ? formatEntryDate(stats.lastEntryDate) : "—"
+          }
         />
-      </ScrollView>
-    </SafeAreaView>
+      </View>
+
+      <FeelingsCard stats={stats} hasWinner={hasWinner} />
+      <RecentEntriesCard entries={recent} />
+
+      <Button
+        label="Sign out"
+        symbol={{ android: "logout" }}
+        onPress={signOut}
+        style={styles.signOut}
+      />
+    </ScrollView>
+  );
+}
+
+function FeelingsCard({
+  stats,
+  hasWinner,
+}: {
+  stats: DiaryStats;
+  hasWinner: boolean;
+}) {
+  return (
+    <View style={styles.card}>
+      <ThemedText type="smallBold" style={styles.cardTitle}>
+        Feelings
+      </ThemedText>
+      <View style={{ gap: Spacing.one }}>
+        {stats.feelings.map((f, i) => (
+          <FeelingBar key={f.key} stat={f} highlight={i === 0 && hasWinner} />
+        ))}
+      </View>
+    </View>
+  );
+}
+
+function RecentEntriesCard({ entries }: { entries: DiaryEntry[] }) {
+  if (entries.length === 0) return null;
+  return (
+    <View style={styles.card}>
+      <ThemedText type="smallBold" style={styles.cardTitle}>
+        Recent entries
+      </ThemedText>
+      <View style={{ gap: Spacing.two }}>
+        {entries.map((e) => (
+          <DiaryCard
+            key={e.id}
+            entry={e}
+            onPress={() => router.push(`/entry/${e.id}`)}
+          />
+        ))}
+      </View>
+    </View>
   );
 }
 
@@ -162,6 +170,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   content: {
+    backgroundColor: colors.background,
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.four,
     gap: Spacing.four,
@@ -180,7 +189,8 @@ const styles = StyleSheet.create({
     marginTop: Spacing.two,
   },
   loader: {
-    paddingVertical: Spacing.six,
+    flex: 1,
+    justifyContent: "center",
   },
   statRow: {
     flexDirection: "row",
