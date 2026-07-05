@@ -65,7 +65,7 @@ export default function DiaryScreen() {
             loading ? (
               <ActivityIndicator color={colors.accent} style={styles.center} />
             ) : (
-              <ThemedText themeColor="textSecondary" style={[styles.center]}>
+              <ThemedText themeColor="textSecondary" style={styles.center}>
                 You are not very expressive, are you? Tap the + button below to
                 add your first entry.
               </ThemedText>
