@@ -13,7 +13,7 @@ export function FeelingBar({
   highlight?: boolean;
 }) {
   return (
-    <View style={[styles.row, highlight && styles.highlight]}>
+    <View style={styles.row}>
       <View style={styles.header}>
         <View style={styles.id}>
           <FeelingDot level={stat.key} size={18} />
@@ -46,15 +46,8 @@ export function FeelingBar({
 
 const styles = StyleSheet.create({
   row: {
-    borderRadius: BorderRadius.small,
-    borderLeftWidth: 0,
     paddingVertical: Spacing.two,
-    paddingLeft: Spacing.two,
     gap: Spacing.one,
-  },
-  highlight: {
-    borderLeftWidth: 3,
-    borderLeftColor: colors.accent,
   },
   header: {
     flexDirection: "row",
