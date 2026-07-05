@@ -1,24 +1,13 @@
 import { supabase } from "@/lib/supabase";
+import {
+  computeStats,
+  type DiaryStats,
+  type FeelingStat,
+} from "@/lib/stats";
+import type { DiaryEntry, NewEntry } from "@/types/diary";
 
-export type DiaryEntry = {
-  id: string;
-  user_id: string;
-  email: string;
-  entry_date: string; // YYYY-MM-DD
-  title: string;
-  feeling: string;
-  content: string;
-  created_at: string;
-};
-
-export type NewEntry = {
-  entry_date: string;
-  title: string;
-  feeling: string;
-  content: string;
-  user_id: string;
-  email: string;
-};
+export { computeStats, type DiaryStats, type FeelingStat };
+export type { DiaryEntry, NewEntry };
 
 export async function listEntries(): Promise<DiaryEntry[]> {
   const { data, error } = await supabase
