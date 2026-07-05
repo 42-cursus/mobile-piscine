@@ -16,10 +16,14 @@ export type DiaryStats = {
   feelings: FeelingStat[]; // all 5, count desc then FEELINGS order
 };
 
-export function computeStats(
-  entries: DiaryEntry[],
-  today = new Date(),
-): DiaryStats {
+type EntryCounts = {
+  counts: Map<FeelingKey, number>;
+  thisMonth: number;
+  lastEntryDate: string | null;
+  total: number;
+};
+
+function countEntries(entries: DiaryEntry[], today: Date): EntryCounts {
   const total = entries.length;
   const counts = new Map<FeelingKey, number>(FEELINGS.map((f) => [f.key, 0]));
   const ym = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}`;
@@ -35,8 +39,15 @@ export function computeStats(
     }
   }
 
+  return { counts, thisMonth, lastEntryDate, total };
+}
+
+function buildFeelingStats(
+  counts: Map<FeelingKey, number>,
+  total: number,
+): FeelingStat[] {
   const order = new Map(FEELINGS.map((f, i) => [f.key, i]));
-  const feelings: FeelingStat[] = FEELINGS.map((f) => ({
+  return FEELINGS.map((f) => ({
     key: f.key,
     label: f.label,
     color: f.color,
@@ -46,6 +57,20 @@ export function computeStats(
     (a, b) =>
       b.count - a.count || (order.get(a.key) ?? 0) - (order.get(b.key) ?? 0),
   );
+}
 
-  return { total, thisMonth, lastEntryDate, feelings };
+export function computeStats(
+  entries: DiaryEntry[],
+  today = new Date(),
+): DiaryStats {
+  const { counts, thisMonth, lastEntryDate, total } = countEntries(
+    entries,
+    today,
+  );
+  return {
+    total,
+    thisMonth,
+    lastEntryDate,
+    feelings: buildFeelingStats(counts, total),
+  };
 }
