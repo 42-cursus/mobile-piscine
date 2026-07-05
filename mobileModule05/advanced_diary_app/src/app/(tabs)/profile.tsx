@@ -7,28 +7,23 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { router, useFocusEffect } from "expo-router";
+import { useFocusEffect } from "expo-router";
 
 import { Button } from "@/components/button";
-import { DiaryCard } from "@/components/diary-card";
-import { FeelingBar } from "@/components/feeling-bar";
+import { FeelingsCard } from "@/components/profile/feelings-card";
+import { RecentEntriesCard } from "@/components/profile/recent-entries-card";
+import { StatsRow } from "@/components/profile/stats-row";
 import { ThemedText } from "@/components/themed-text";
-import { BorderRadius, FontSizes, Spacing, colors } from "@/constants/theme";
+import { BorderRadius, Spacing, colors } from "@/constants/theme";
 import { useAuth } from "@/context/AuthContext";
 import {
   computeStats,
-  formatEntryDate,
   listEntries,
   type DiaryEntry,
   type DiaryStats,
 } from "@/lib/diary";
 
-export default function ProfileScreen() {
-  const { session, signOut } = useAuth();
-  const avatar = session?.user?.user_metadata?.avatar_url as string | undefined;
-  const name = (session?.user?.user_metadata?.full_name ?? "User") as string;
-  const email = (session?.user?.email ?? "") as string;
-
+function useDiaryData() {
   const [stats, setStats] = useState<DiaryStats | null>(null);
   const [recent, setRecent] = useState<DiaryEntry[]>([]);
 
@@ -54,6 +49,24 @@ export default function ProfileScreen() {
     }, []),
   );
 
+  const hasWinner =
+    stats != null &&
+    stats.total > 0 &&
+    (stats.feelings[1]
+      ? stats.feelings[0].count > stats.feelings[1].count
+      : true);
+
+  return { stats, recent, hasWinner };
+}
+
+export default function ProfileScreen() {
+  const { session, signOut } = useAuth();
+  const avatar = session?.user?.user_metadata?.avatar_url as string | undefined;
+  const name = (session?.user?.user_metadata?.full_name ?? "User") as string;
+  const email = (session?.user?.email ?? "") as string;
+
+  const { stats, recent, hasWinner } = useDiaryData();
+
   if (stats == null) {
     return (
       <SafeAreaView style={styles.safeArea}>
@@ -61,12 +74,6 @@ export default function ProfileScreen() {
       </SafeAreaView>
     );
   }
-
-  const hasWinner =
-    stats.total > 0 &&
-    (stats.feelings[1]
-      ? stats.feelings[0].count > stats.feelings[1].count
-      : true);
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
@@ -82,17 +89,7 @@ export default function ProfileScreen() {
         </ThemedText>
       </View>
 
-      <View style={styles.statRow}>
-        <Stat label="Total entries" value={String(stats.total)} />
-        <Stat label="This month" value={String(stats.thisMonth)} />
-        <Stat
-          label="Last logged"
-          value={
-            stats.lastEntryDate ? formatEntryDate(stats.lastEntryDate) : "—"
-          }
-        />
-      </View>
-
+      <StatsRow stats={stats} />
       <FeelingsCard stats={stats} hasWinner={hasWinner} />
       <RecentEntriesCard entries={recent} />
 
@@ -103,64 +100,6 @@ export default function ProfileScreen() {
         style={styles.signOut}
       />
     </ScrollView>
-  );
-}
-
-function FeelingsCard({
-  stats,
-  hasWinner,
-}: {
-  stats: DiaryStats;
-  hasWinner: boolean;
-}) {
-  return (
-    <View style={styles.card}>
-      <ThemedText type="smallBold" style={styles.cardTitle}>
-        Feelings
-      </ThemedText>
-      <View style={{ gap: Spacing.one }}>
-        {stats.feelings.map((f, i) => (
-          <FeelingBar key={f.key} stat={f} highlight={i === 0 && hasWinner} />
-        ))}
-      </View>
-    </View>
-  );
-}
-
-function RecentEntriesCard({ entries }: { entries: DiaryEntry[] }) {
-  if (entries.length === 0) return null;
-  return (
-    <View style={styles.card}>
-      <ThemedText type="smallBold" style={styles.cardTitle}>
-        Recent entries
-      </ThemedText>
-      <View style={{ gap: Spacing.two }}>
-        {entries.map((e) => (
-          <DiaryCard
-            key={e.id}
-            entry={e}
-            onPress={() => router.push(`/entry/${e.id}`)}
-          />
-        ))}
-      </View>
-    </View>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <View style={styles.stat}>
-      <ThemedText
-        type="small"
-        themeColor="textSecondary"
-        style={styles.statLabel}
-      >
-        {label}
-      </ThemedText>
-      <ThemedText type="smallBold" style={styles.statValue}>
-        {value}
-      </ThemedText>
-    </View>
   );
 }
 
@@ -191,35 +130,6 @@ const styles = StyleSheet.create({
   loader: {
     flex: 1,
     justifyContent: "center",
-  },
-  statRow: {
-    flexDirection: "row",
-    gap: Spacing.two,
-  },
-  stat: {
-    flex: 1,
-  },
-  statLabel: {
-    fontSize: FontSizes.xs,
-    textTransform: "uppercase",
-    letterSpacing: 0.5,
-    alignSelf: "center",
-  },
-  statValue: {
-    fontSize: FontSizes.medium,
-    alignSelf: "center",
-    marginTop: Spacing.half,
-  },
-  card: {
-    backgroundColor: colors.backgroundLight,
-    borderColor: colors.backgroundDark,
-    borderWidth: 1,
-    borderRadius: BorderRadius.medium,
-    padding: Spacing.three,
-    gap: Spacing.two,
-  },
-  cardTitle: {
-    fontSize: 14,
   },
   signOut: {
     marginTop: Spacing.two,
