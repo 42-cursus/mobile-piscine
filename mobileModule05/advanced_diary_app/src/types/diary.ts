@@ -10,10 +10,10 @@ export type DiaryEntry = {
 };
 
 export type NewEntry = {
+  user_id: string;
+  email: string;
   entry_date: string;
   title: string;
   feeling: string;
   content: string;
-  user_id: string;
-  email: string;
 };
