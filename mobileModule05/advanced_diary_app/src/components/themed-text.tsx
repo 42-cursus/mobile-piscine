@@ -1,26 +1,40 @@
-import { Platform, StyleSheet, Text, type TextProps } from 'react-native';
+import { Platform, StyleSheet, Text, type TextProps } from "react-native";
 
-import { FontSizes, Fonts, ThemeColor, colors } from '@/constants/theme';
+import { FontSizes, ThemeColor, colors } from "@/constants/theme";
 
 export type ThemedTextProps = TextProps & {
-  type?: 'default' | 'title' | 'small' | 'smallBold' | 'subtitle' | 'link' | 'linkPrimary' | 'code' | 'button';
+  type?:
+    | "default"
+    | "title"
+    | "small"
+    | "smallBold"
+    | "subtitle"
+    | "link"
+    | "linkPrimary"
+    | "code"
+    | "button";
   themeColor?: ThemeColor;
 };
 
-export function ThemedText({ style, type = 'default', themeColor, ...rest }: ThemedTextProps) {
+export function ThemedText({
+  style,
+  type = "default",
+  themeColor,
+  ...rest
+}: ThemedTextProps) {
   return (
     <Text
       style={[
-        { color: colors[themeColor ?? 'text'] },
-        type === 'default' && styles.default,
-        type === 'title' && styles.title,
-        type === 'small' && styles.small,
-        type === 'smallBold' && styles.smallBold,
-        type === 'subtitle' && styles.subtitle,
-        type === 'link' && styles.link,
-        type === 'linkPrimary' && styles.linkPrimary,
-        type === 'button' && styles.button,
-        type === 'code' && styles.code,
+        { color: colors[themeColor ?? "text"] },
+        type === "default" && styles.default,
+        type === "title" && styles.title,
+        type === "small" && styles.small,
+        type === "smallBold" && styles.smallBold,
+        type === "subtitle" && styles.subtitle,
+        type === "link" && styles.link,
+        type === "linkPrimary" && styles.linkPrimary,
+        type === "button" && styles.button,
+        type === "code" && styles.code,
         style,
       ]}
       {...rest}
@@ -61,7 +75,7 @@ const styles = StyleSheet.create({
   linkPrimary: {
     lineHeight: 30,
     fontSize: FontSizes.small,
-    color: '#3c87f7',
+    color: "#3c87f7",
   },
   button: {
     fontSize: FontSizes.small,
@@ -69,7 +83,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   code: {
-    fontFamily: Fonts.mono,
+    fontFamily: "monospace",
     fontWeight: Platform.select({ android: 700 }) ?? 500,
     fontSize: FontSizes.xs,
   },
