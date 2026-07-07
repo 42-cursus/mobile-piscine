@@ -49,14 +49,14 @@ function useDiaryData() {
     }, []),
   );
 
-  const hasWinner =
+  const hasMostUsed =
     stats != null &&
     stats.total > 0 &&
     (stats.feelings[1]
       ? stats.feelings[0].count > stats.feelings[1].count
       : true);
 
-  return { stats, recent, hasWinner };
+  return { stats, recent, hasMostUsed };
 }
 
 export default function ProfileScreen() {
@@ -65,7 +65,7 @@ export default function ProfileScreen() {
   const name = (session?.user?.user_metadata?.full_name ?? "User") as string;
   const email = (session?.user?.email ?? "") as string;
 
-  const { stats, recent, hasWinner } = useDiaryData();
+  const { stats, recent, hasMostUsed } = useDiaryData();
 
   if (stats == null) {
     return (
@@ -90,7 +90,7 @@ export default function ProfileScreen() {
       </View>
 
       <StatsRow stats={stats} />
-      <FeelingsCard stats={stats} hasWinner={hasWinner} />
+      <FeelingsCard stats={stats} hasMostUsed={hasMostUsed} />
       <RecentEntriesCard entries={recent} />
 
       <Button

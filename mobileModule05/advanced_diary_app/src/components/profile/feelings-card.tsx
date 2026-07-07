@@ -7,16 +7,16 @@ import type { DiaryStats } from "@/lib/diary";
 
 export function FeelingsCard({
   stats,
-  hasWinner,
+  hasMostUsed,
 }: {
   stats: DiaryStats;
-  hasWinner: boolean;
+  hasMostUsed: boolean;
 }) {
   return (
     <Card title="Feelings">
       <View style={{ gap: Spacing.one }}>
         {stats.feelings.map((f, i) => (
-          <FeelingBar key={f.key} stat={f} highlight={i === 0 && hasWinner} />
+          <FeelingBar key={f.key} stat={f} highlight={i === 0 && hasMostUsed} />
         ))}
       </View>
     </Card>
