@@ -11,9 +11,7 @@ export function StatsRow({ stats }: { stats: DiaryStats }) {
       <Stat label="This month" value={String(stats.thisMonth)} />
       <Stat
         label="Last logged"
-        value={
-          stats.lastEntryDate ? formatEntryDate(stats.lastEntryDate) : "—"
-        }
+        value={stats.lastEntryDate ? formatEntryDate(stats.lastEntryDate) : "—"}
       />
     </View>
   );
@@ -22,11 +20,7 @@ export function StatsRow({ stats }: { stats: DiaryStats }) {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <View style={styles.stat}>
-      <ThemedText
-        type="small"
-        themeColor="textSecondary"
-        style={styles.label}
-      >
+      <ThemedText type="small" themeColor="textSecondary" style={styles.label}>
         {label}
       </ThemedText>
       <ThemedText type="smallBold" style={styles.value}>

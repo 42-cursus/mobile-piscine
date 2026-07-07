@@ -54,7 +54,8 @@ class ExpoSecureStoreAdapter {
 // Fix for when launching on the web making the app crash due to the SecureStoreAdapter not being available on web
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
-    storage: Platform.OS !== "web" ? (new ExpoSecureStoreAdapter() as any) : undefined,
+    storage:
+      Platform.OS !== "web" ? (new ExpoSecureStoreAdapter() as any) : undefined,
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: false,

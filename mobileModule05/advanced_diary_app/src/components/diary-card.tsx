@@ -12,9 +12,18 @@ type Props = {
 
 export function DiaryCard({ entry, onPress }: Props) {
   return (
-    <Pressable onPress={onPress} style={({ pressed }) => pressed && styles.pressed}>
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => pressed && styles.pressed}
+    >
       <View
-        style={[styles.card, { backgroundColor: colors.backgroundLight, borderColor: colors.backgroundDark }]}
+        style={[
+          styles.card,
+          {
+            backgroundColor: colors.backgroundLight,
+            borderColor: colors.backgroundDark,
+          },
+        ]}
       >
         <View style={styles.row}>
           <ThemedText type="small" themeColor="textSecondary">

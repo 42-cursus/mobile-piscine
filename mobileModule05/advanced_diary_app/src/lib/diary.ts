@@ -1,9 +1,5 @@
 import { supabase } from "@/lib/supabase";
-import {
-  computeStats,
-  type DiaryStats,
-  type FeelingStat,
-} from "@/lib/stats";
+import { computeStats, type DiaryStats, type FeelingStat } from "@/lib/stats";
 import type { DiaryEntry, NewEntry } from "@/types/diary";
 
 export { computeStats, type DiaryStats, type FeelingStat };
