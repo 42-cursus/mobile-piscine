@@ -113,6 +113,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.four,
     gap: Spacing.four,
+    minHeight: "100%",
   },
   identity: {
     alignItems: "center",
@@ -132,6 +133,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   signOut: {
-    marginTop: Spacing.two,
+    marginTop: "auto",
   },
 });
