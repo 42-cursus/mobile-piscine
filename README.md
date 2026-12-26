@@ -1,26 +1,12 @@
-<div align="center">
-    <h1>• 42 Mobile Piscine •</h1>
-    <sub>42 school mobile development piscine — 6 modules, Expo + React Native</sub>
-    <br><br>
-    <img src="https://img.shields.io/badge/Expo-55_/_57-000020?style=for-the-badge&logo=expo&logoColor=D9E0EE&labelColor=000000">
-    <img src="https://img.shields.io/badge/React_Native-0.83_/_0.86-61DAFB?style=for-the-badge&logo=react&logoColor=D9E0EE&labelColor=000000">
-    <img src="https://img.shields.io/badge/TypeScript-5.9_/_6.0-3178C6?style=for-the-badge&logo=typescript&logoColor=D9E0EE&labelColor=000000">
-    <br>
-    <img src="https://img.shields.io/badge/Supabase-2.11-3FCF8E?style=for-the-badge&logo=supabase&logoColor=D9E0EE&labelColor=000000">
-    <img src="https://img.shields.io/badge/School%20project-000000?style=for-the-badge&logo=42&logoColor=white">
-    <br><br>
-    <a href="#modules">Modules</a>
-    ·
-    <a href="#apps">Apps</a>
-    ·
-    <a href="#installation">Installation</a>
-</div>
+# mobile-piscine
 
-<br>
+> Mobile development piscine: 6 modules with Expo and React Native.
 
-<div align="center">
-    <h2 id="modules">• modules •</h2>
-</div>
+42 school project (cursus).
+
+## Overview
+
+Expo + React Native + TypeScript. Modules 00–03 use Expo 55 (React Native 0.83); modules 04–05 use Expo 57 (React Native 0.86) with Supabase.
 
 | # | Module | Focus | Project |
 |---|--------|-------|---------|
@@ -33,11 +19,7 @@
 
 Modules 01–03 build incrementally on the **weather app**. Modules 04–05 build on the **diary app**.
 
-<br>
-
-<div align="center">
-    <h2 id="apps">• apps •</h2>
-</div>
+### Apps
 
 **Calculator App** (`mobileModule00`) — basic calculator UI with mathjs evaluation and haptic feedback.
 
@@ -45,25 +27,31 @@ Modules 01–03 build incrementally on the **weather app**. Modules 04–05 buil
 
 **Diary App** (`mobileModule04` → `mobileModule05`) — OAuth login with Supabase, AES-encrypted journal entries, secure storage. Gains calendar view, entry stats, and a dashboard. Uses Expo 57.
 
-<br>
-
-<div align="center">
-    <h2 id="installation">• installation •</h2>
-</div>
+## Build / Setup
 
 ```bash
-# Clone and enter a module
-git clone <module-repo-url>
-cd mobileModule0X/project_name
-
-# Install dependencies
+git clone https://github.com/42-cursus/mobile-piscine.git
+cd mobile-piscine/mobileModule0X/<project_name>
 npm install
-
-# Start development server
 npx expo start
 ```
 
+The diary apps (modules 04 and 05) read `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the environment.
+
 ### Requirements
-- Node.js 18+
+- Node.js
 - npm 11+
 - Expo Go app (physical device) or Android/iOS simulator
+
+## Structure
+
+```
+mobileModule00/   ex00, ex01, ex02, calculator_app
+mobileModule01/   weather_app
+mobileModule02/   medium_weather_app
+mobileModule03/   advanced_weather_app
+mobileModule04/   diary_app
+mobileModule05/   advanced_diary_app
+lessons/          learning notes
+scripts/          helper scripts
+```
